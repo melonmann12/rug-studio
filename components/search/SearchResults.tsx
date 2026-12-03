@@ -1,0 +1,16 @@
+"use client";
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { ProductCard } from "@/components/products/ProductCard";
+import { searchProducts } from "@/lib/data/search";
+import { priceCents } from "@/lib/store/useCartStore";
+export function SearchResults() {
+  const params = useSearchParams(); const router = useRouter();
+  const query = params.get("q") || "";
+  const [draft, setDraft] = useState({ query, value: query });
+  const inputValue = draft.query === query ? draft.value : query;
+  const sort = params.get("sort") || "relevance";
+  const results = searchProducts(query).sort((a, b) => sort === "price-asc" ? priceCents(a.price) - priceCents(b.price) : sort === "price-desc" ? priceCents(b.price) - priceCents(a.price) : sort === "top-rated" ? b.rating - a.rating : 0);
+  return <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin py-section-sm md:py-section-md"><p className="font-mono text-mono-sm uppercase mb-3">The shop / Search</p><h1 className="font-headline text-display-md uppercase">Find your floor mood.</h1><form onSubmit={(event) => { event.preventDefault(); router.push(`/search?q=${encodeURIComponent(inputValue.trim())}`); }} className="flex border-b-2 border-soft-black mt-6 max-w-xl"><input aria-label="Search products" value={inputValue} onChange={(event) => setDraft({ query, value: event.target.value })} className="bg-transparent flex-1 min-w-0 py-3 font-body text-body-lg outline-none" placeholder="Search rugs" /><button className="font-body text-label-lg uppercase px-3">Search</button></form>{query ? <><div className="flex justify-between items-center gap-3 my-6"><p className="font-body text-body-md">{results.length} results for “{query}”</p><select aria-label="Sort results" value={sort} onChange={(event) => { const next = new URLSearchParams(params.toString()); next.set("sort", event.target.value); router.replace(`/search?${next}`); }} className="bg-transparent border-b border-soft-black py-2 font-body text-label-lg"><option value="relevance">Relevance</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="top-rated">Top Rated</option></select></div>{results.length ? <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 gap-y-8">{results.map((product) => <ProductCard key={product.id} product={product} collectionLabel={product.collection} available={product.available} />)}</div> : <div className="py-section-md"><h2 className="font-headline text-headline-lg uppercase">No rugs found.</h2><p className="font-body text-body-md mt-2">Try a color, collection, shape, or product name.</p><Link href="/products" className="inline-block mt-5 underline font-body text-label-lg uppercase">Browse all rugs</Link></div>}</> : <p className="font-body text-body-md mt-6">Try “floral”, “green”, or “round”.</p>}</div>;
+}

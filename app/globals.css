@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-warm-cream: #f5f2e9;
+  --color-soft-black: #242420;
+  --color-lavender: #b5a0e5;
+  --color-bubblegum-pink: #f3a3c4;
+  --color-butter-yellow: #f5d84f;
+  --color-soft-lime: #cedb65;
+  --color-brand-blue: #4a78ec;
+
+  --color-light-primary: #242420;
+  --color-light-on-primary: #f5f2e9;
+  --color-light-primary-container: #31312c;
+  --color-light-on-primary-container: #f5f2e9;
+  --color-light-secondary: #675493;
+  --color-light-tertiary: #8b4967;
+  --color-light-surface-container-low: #efece1;
+  --color-light-surface-container: #eae6da;
+  --color-light-surface-container-high: #e5e0d3;
+  --color-light-on-surface-variant: #474741;
+  --color-light-outline: #787770;
+  --color-light-outline-variant: #c8c7be;
+
+  --color-dark-surface-container: #31312c;
+  --color-dark-on-surface-variant: #c8c7be;
+  --color-dark-outline: #929189;
+  --color-dark-outline-variant: #474741;
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-headline: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-title: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-body: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-label: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-mono: var(--font-spline-mono), "Spline Sans Mono", monospace;
+
+  --spacing-gutter-xs: 3px;
+  --spacing-gutter-sm: 6px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 22px;
+  --spacing-section-sm: 40px;
+  --spacing-section-md: 56px;
+  --spacing-section-lg: 72px;
+  --spacing-page-margin: 36px;
+
+  --ease-state-change: cubic-bezier(0, 0, 0.2, 1);
+  --ease-card-hover: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Rebalanced editorial typography tokens (~67% visual scale at 100% browser zoom) */
+.text-display-hero {
+  font-size: clamp(3.75rem, 11vw, 9.75rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.text-display-xl {
+  font-size: clamp(2rem, 5.2vw, 4.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+.text-display-lg {
+  font-size: clamp(1.75rem, 3.8vw, 3.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.text-display-md {
+  font-size: clamp(1.5rem, 2.75vw, 2.375rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.text-headline-lg {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.text-headline-md {
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.text-title-lg {
+  font-size: 1.0625rem;
+  line-height: 1.45rem;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.text-title-md {
+  font-size: 0.875rem;
+  line-height: 1.2rem;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.text-body-lg {
+  font-size: 0.9375rem;
+  line-height: 1.45rem;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.text-body-md {
+  font-size: 0.8125rem;
+  line-height: 1.2rem;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.text-label-lg {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.text-label-sm {
+  font-size: 0.625rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+}
+
+.text-mono-sm {
+  font-size: 0.625rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0.045em;
+  font-weight: 500;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-soft-black);
+  outline-offset: 2px;
+}
+
+footer :where(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--color-warm-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
