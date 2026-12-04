@@ -3,12 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, ShieldCheck, Star } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { CatalogProduct } from "@/lib/data/catalog";
-import { useCartStore } from "@/lib/store/useCartStore";
-import { STORE_CONFIG, legalOperatorDisclosure } from "@/lib/config/store";
+import { priceCents, useCartStore } from "@/lib/store/useCartStore";
+import { STORE_CONFIG } from "@/lib/config/store";
 import { PaymentMethods } from "@/components/layout/PaymentMethods";
-import { PinkFlower, YellowStarburst } from "@/components/ui/Graphics";
+import { beginHostedCheckout, getHostedCheckoutUrl } from "@/lib/commerce/checkout";
+import { HandDrawnUnderline, PinkFlower, YellowStarburst } from "@/components/ui/Graphics";
 
 interface ProductDetailClientProps {
   product: CatalogProduct;
@@ -20,6 +21,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
     product.accordions[0]?.id ?? null
   );
   const [addFeedback, setAddFeedback] = useState<"added" | "limit" | null>(null);
+  const [shopPayNotice, setShopPayNotice] = useState("");
   const [selectedSize, setSelectedSize] = useState<string>(product.size);
 
   const addProduct = useCartStore((state) => state.addProduct);
@@ -30,11 +32,18 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
       alt: product.imageAlt,
     };
 
-  const filledStars = Math.round(product.rating);
+  const discountPercent = Math.round(
+    (1 - priceCents(product.price) / priceCents(product.compareAtPrice)) * 100
+  );
 
   function handleAddToBag() {
     setAddFeedback(addProduct(product.id, selectedSize) ? "added" : "limit");
     setTimeout(() => setAddFeedback(null), 1800);
+  }
+
+  function handleShopPay() {
+    const result = beginHostedCheckout(getHostedCheckoutUrl());
+    if (!result.ready) setShopPayNotice("Shop Pay checkout is not available yet. No order was placed.");
   }
 
   return (
@@ -91,45 +100,24 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
         />
       </div>
 
-      {/* Right Column: Title, Description, Accordions, Add to Bag */}
-      <div className="lg:col-span-4 order-3 flex flex-col gap-gutter-lg">
-        <div className="flex flex-col gap-gutter-sm border-b border-light-outline-variant pb-gutter-lg">
-          <div className="flex items-baseline justify-between gap-gutter-md">
+      {/* Right Column: Title, Accordions, Add to Bag */}
+      <div className="lg:col-span-4 order-3 flex flex-col gap-2.5">
+        <div className="flex flex-col gap-[5px]">
+          <div className="flex w-fit flex-col">
             <h1 className="font-headline text-display-md text-soft-black uppercase">
               {product.title}
             </h1>
-            <span className="font-body text-title-lg text-soft-black tabular-nums shrink-0">
-              {product.price}
-            </span>
+            <HandDrawnUnderline className="mt-px h-3 w-28 sm:w-36 text-bubblegum-pink pointer-events-none" />
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="font-headline text-headline-md text-soft-black tabular-nums">{product.price}</span>
+            <del className="font-body text-body-md text-light-on-surface-variant tabular-nums">{product.compareAtPrice}</del>
+            <span className="bg-bubblegum-pink/45 px-1.5 py-0.5 font-mono text-mono-sm text-soft-black tabular-nums">-{discountPercent}%</span>
           </div>
 
-          <div
-            className="flex items-center gap-1.5"
-            aria-label={`Rated ${product.rating} out of 5 stars (${product.reviewCount} reviews)`}
-          >
-            <div className="flex items-center gap-0.5 text-soft-black">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Star
-                  key={index}
-                  className="w-3.5 h-3.5"
-                  fill={index < filledStars ? "currentColor" : "none"}
-                  aria-hidden="true"
-                />
-              ))}
-            </div>
-            <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-              ({product.reviewCount} reviews)
-            </span>
-          </div>
-
-          {(process.env.NODE_ENV === "development" || (STORE_CONFIG.paymentMethods.shopPayInstallmentsConfirmed && STORE_CONFIG.paymentMethods.enabled.includes("shop-pay"))) && <p className="font-body text-body-md text-light-on-surface-variant flex flex-wrap items-center gap-1.5 pt-gutter-xs">
+          {process.env.NODE_ENV === "production" && STORE_CONFIG.paymentMethods.shopPayInstallmentsConfirmed && STORE_CONFIG.paymentMethods.enabled.includes("shop-pay") && <p className="font-body text-body-md text-light-on-surface-variant flex flex-wrap items-center gap-1.5 pt-gutter-xs">
             <span>Buy now, pay later with</span><Image src="/payment-logos/wallets/shop-pay.svg" alt="Shop Pay" width={58} height={18} className="w-[58px] h-[18px] object-contain" />
-            {process.env.NODE_ENV === "development" && <span className="font-mono text-mono-sm">(development preview)</span>}
           </p>}
-
-          <p className="font-body text-body-lg text-light-on-surface-variant pt-gutter-xs text-pretty">
-            {product.shortDescription}
-          </p>
         </div>
 
         <fieldset><legend className="font-body text-label-lg uppercase mb-2">Size</legend><div className="flex gap-2">{["Small", "Medium", "Large"].map((size) => <button key={size} type="button" aria-pressed={selectedSize === size} onClick={() => setSelectedSize(size)} className={`border rounded-[7px_3px_7px_4px] px-3 py-2 font-body text-body-md transition-colors ${selectedSize === size ? "bg-lavender text-soft-black border-soft-black" : "border-light-outline-variant hover:border-soft-black"}`}>{size}</button>)}</div></fieldset>
@@ -138,32 +126,68 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           type="button"
           onClick={handleAddToBag}
           disabled={!product.available}
-          className="w-full inline-flex items-center justify-center gap-gutter-sm bg-soft-black text-warm-cream px-6 py-3.5 rounded-[9px_4px_9px_5px] uppercase font-body text-label-lg transition-colors duration-150 ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
+          className="relative inline-flex h-[77px] w-full cursor-pointer items-center justify-center px-10 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2449A6] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <span>{!product.available ? "SOLD OUT" : addFeedback === "added" ? "ADDED TO BAG" : "ADD TO BAG"}</span>
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M18 8 C30 3 42 3 54 8 S78 13 90 8 S114 3 126 8 S150 13 162 8 S186 3 198 8 S222 13 234 8 S258 3 270 8 S294 13 306 8 S330 3 342 8 C351 12 356 16 352 24 C348 31 356 37 353 44 C351 53 347 61 338 56 C326 51 314 51 302 56 S278 61 266 56 S242 51 230 56 S206 61 194 56 S170 51 158 56 S134 61 122 56 S98 51 86 56 S62 61 50 56 C38 51 26 51 18 56 C9 61 5 49 8 41 C11 34 4 28 8 20 C10 13 11 10 18 8 Z"
+              className="fill-brand-blue stroke-[#2449A6]"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <YellowStarburst className="pointer-events-none absolute left-6 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-butter-yellow" />
+          <span className="relative z-10 font-headline text-headline-lg uppercase text-balance">{!product.available ? "SOLD OUT" : addFeedback === "added" ? "ADDED TO BAG" : "ADD TO BAG"}</span>
+          <PinkFlower className="pointer-events-none absolute right-6 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-butter-yellow" />
+        </button>
+        <button
+          type="button"
+          onClick={handleShopPay}
+          disabled={!product.available}
+          aria-label="Buy with Shop Pay"
+          className="relative -mt-1 inline-flex h-[77px] w-full cursor-pointer items-center justify-center px-10 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2449A6] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M18 8 C30 3 42 3 54 8 S78 13 90 8 S114 3 126 8 S150 13 162 8 S186 3 198 8 S222 13 234 8 S258 3 270 8 S294 13 306 8 S330 3 342 8 C351 12 356 16 352 24 C348 31 356 37 353 44 C351 53 347 61 338 56 C326 51 314 51 302 56 S278 61 266 56 S242 51 230 56 S206 61 194 56 S170 51 158 56 S134 61 122 56 S98 51 86 56 S62 61 50 56 C38 51 26 51 18 56 C9 61 5 49 8 41 C11 34 4 28 8 20 C10 13 11 10 18 8 Z"
+              className="fill-[#5433eb] stroke-[#2449A6]"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <YellowStarburst className="pointer-events-none absolute left-6 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-butter-yellow sm:block" />
+          <span className="relative z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap font-headline text-headline-lg uppercase">
+            Buy with
+            <Image src="/payment-logos/wallets/shop-pay.svg" alt="" width={84} height={20} className="h-5 w-auto brightness-0 invert" />
+          </span>
+          <PinkFlower className="pointer-events-none absolute right-6 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-butter-yellow sm:block" />
         </button>
         {addFeedback === "limit" && <p role="status" className="font-body text-body-md">Maximum quantity for this size is already in your bag.</p>}
+        {shopPayNotice && <p role="status" className="font-body text-body-md">{shopPayNotice}</p>}
 
         <PaymentMethods variant="product" />
 
-        <aside className="bg-lavender px-4 py-4" aria-labelledby="product-confidence-heading">
-          <div className="flex items-center gap-2 text-soft-black"><ShieldCheck size={17} aria-hidden="true" /><span className="font-mono text-mono-sm uppercase">Shop with confidence</span></div>
-          <h2 id="product-confidence-heading" className="font-headline text-title-lg uppercase mt-2">First time shopping with RUG STUDIO?</h2>
-          <p className="font-body text-body-md mt-2">We know shopping for handmade rugs from an independent online studio can feel unfamiliar.</p>
-          {legalOperatorDisclosure() && <p className="font-body text-body-md mt-2">RUG STUDIO is operated by <strong className="font-bold">Dang Tran LLC</strong>, Wyoming, USA. We&apos;re here to make your shopping experience simple, transparent, and personal.</p>}
-          <Link href="/shop-with-confidence" className="inline-block mt-3 font-body text-label-lg uppercase underline underline-offset-4">Why you can shop with confidence →</Link>
+        {/* Temporarily hidden on product detail pages; retain for the owner's review.
+        <aside className="rounded-[12px_6px_14px_7px] border border-lavender/50 bg-lavender/10 px-3.5 py-3.5 text-soft-black" aria-labelledby="product-confidence-heading">
+          <div className="flex items-center gap-2"><ShieldCheck size={16} aria-hidden="true" /><span className="font-mono text-mono-sm uppercase">Shop with confidence</span></div>
+          <h2 id="product-confidence-heading" className="font-headline text-title-md uppercase mt-2">First time shopping with RUG STUDIO?</h2>
+          <p className="font-body text-body-md mt-1.5">We know shopping for handmade rugs from an independent online studio can feel unfamiliar.</p>
+          {legalOperatorDisclosure() && <p className="font-body text-body-md mt-1.5">RUG STUDIO is operated by <strong className="font-semibold">Dang Tran LLC</strong>, Wyoming, USA. We&apos;re here to make your shopping experience simple, transparent, and personal.</p>}
+          <Link href="/shop-with-confidence" className="inline-block mt-2.5 font-body text-label-lg uppercase underline underline-offset-4 hover:text-light-secondary">Why you can shop with confidence →</Link>
           {STORE_CONFIG.shopProfileUrl && <a href={STORE_CONFIG.shopProfileUrl} target="_blank" rel="noopener noreferrer" className="block mt-2 font-body text-label-lg uppercase underline underline-offset-4">Find us on Shop ↗</a>}
         </aside>
+        */}
 
         {/* Delivery / Features / Care Accordions */}
-        <div className="border-t border-light-outline-variant">
+        <div className="border-t border-light-outline-variant/60">
           {product.accordions.map((item) => {
             const isOpen = openAccordionId === item.id;
             return (
               <div
                 key={item.id}
-                className="border-b border-light-outline-variant"
+                className="border-b border-light-outline-variant/60"
               >
                 <button
                   type="button"
@@ -171,7 +195,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                     setOpenAccordionId(isOpen ? null : item.id)
                   }
                   aria-expanded={isOpen}
-                  className="w-full py-gutter-md flex items-center justify-between gap-gutter-md text-left font-body text-label-lg text-soft-black uppercase hover:text-light-secondary transition-colors"
+                  className="w-full py-2.5 flex items-center justify-between gap-gutter-md text-left font-body text-label-lg text-soft-black uppercase hover:text-light-secondary transition-colors"
                 >
                   <span>{item.title}</span>
                   <ChevronDown
@@ -181,7 +205,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                     aria-hidden="true"
                   />
                 </button>
-                {isOpen && <div className="pb-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty">
+                {isOpen && <div className="pb-2.5 font-body text-body-md text-light-on-surface-variant text-pretty">
                   <p>{item.content}</p>
                   {item.id === "delivery" && <p className="flex gap-4 mt-2"><Link href="/shipping-policy" className="underline underline-offset-2">Shipping policy</Link><Link href="/returns" className="underline underline-offset-2">Returns & refunds</Link></p>}
                   {item.id === "care" && <Link href="/rug-care" className="inline-block mt-2 underline underline-offset-2">Rug care guide</Link>}

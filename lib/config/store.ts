@@ -13,8 +13,7 @@ export const STORE_CONFIG = {
   supportEmail: null as string | null,
   socialLinks: [] as { label: string; href: string }[],
   paymentMethods: {
-    enabled: [] as string[],
-    preview: ["visa", "mastercard", "american-express", "discover", "diners", "elo", "jcb", "unionpay", "apple-pay", "google-pay", "shop-pay", "paypal"],
+    enabled: ["visa", "mastercard", "american-express", "discover", "diners", "elo", "jcb", "unionpay", "apple-pay", "google-pay", "shop-pay", "paypal"] as string[],
     shopPayInstallmentsConfirmed: false,
   },
   commerce: {

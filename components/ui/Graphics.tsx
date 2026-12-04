@@ -102,19 +102,26 @@ export function CustomArrow({ className = "hidden md:block w-24 h-12 text-soft-b
   );
 }
 
-export function ScallopedCardBg({ className = "absolute inset-0 w-full h-full text-bubblegum-pink" }: GraphicProps) {
+export function ScallopedCardBg({
+  className = "absolute inset-0 w-full h-full text-bubblegum-pink",
+  portrait = false,
+  strokeWidth = 2.5,
+}: GraphicProps & { portrait?: boolean; strokeWidth?: number }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 320 192"
+      viewBox={portrait ? "0 0 192 320" : "0 0 320 192"}
+      preserveAspectRatio={portrait ? "none" : undefined}
       fill="none"
       aria-hidden="true"
     >
       <path
         d="M24 10C38 2 52 2 66 10C80 18 94 18 108 10C122 2 136 2 150 10C164 18 178 18 192 10C206 2 220 2 234 10C248 18 262 18 276 10C290 2 308 10 310 26C312 42 304 56 310 72C316 88 316 104 310 120C304 136 312 150 310 166C308 182 290 190 276 182C262 174 248 174 234 182C220 190 206 190 192 182C178 174 164 174 150 182C136 190 122 190 108 182C94 174 80 174 66 182C52 190 38 190 24 182C10 174 2 162 10 146C18 130 18 114 10 98C2 82 2 66 10 50C18 34 10 18 24 10Z"
+        transform={portrait ? "translate(192 0) rotate(90)" : undefined}
         fill="currentColor"
         stroke="#242420"
-        strokeWidth="2.5"
+        strokeWidth={strokeWidth}
+        vectorEffect={portrait ? "non-scaling-stroke" : undefined}
       />
     </svg>
   );

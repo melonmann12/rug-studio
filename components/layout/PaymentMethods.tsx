@@ -17,21 +17,18 @@ const LOGOS = [
 ] as const;
 
 export function PaymentMethods({ variant = "footer" }: { variant?: "footer" | "product" }) {
-  const preview = process.env.NODE_ENV === "development";
-  const allowed = preview ? STORE_CONFIG.paymentMethods.preview : STORE_CONFIG.paymentMethods.enabled;
-  const logos = LOGOS.filter((logo) => allowed.includes(logo.id));
+  const logos = LOGOS.filter((logo) => STORE_CONFIG.paymentMethods.enabled.includes(logo.id));
   if (!logos.length) return null;
   const product = variant === "product";
 
-  return <div className={product ? "rounded-[9px_4px_10px_5px] bg-light-surface-container-low px-3 py-3" : "py-gutter-lg border-b border-dark-outline-variant"}>
-    <p className={`font-mono text-mono-sm uppercase mb-3 ${product ? "text-light-on-surface-variant" : "text-dark-on-surface-variant"}`}>
-      {product ? "SECURE CHECKOUT WITH" : preview ? "Payment logo preview — methods not confirmed" : "Accepted payment methods"}
+  return <div className={product ? "pt-1" : "pb-4 border-b border-dark-outline-variant"}>
+    <p className={`font-mono text-mono-sm uppercase mb-2 ${product ? "text-light-on-surface-variant" : "text-dark-on-surface-variant"}`}>
+      {product ? "SECURE CHECKOUT WITH" : "Accepted payment methods"}
     </p>
-    <ul className="flex flex-wrap items-center gap-1.5" aria-label={preview ? "Payment logo development preview" : "Accepted payment methods"}>
-      {logos.map((logo) => <li key={logo.id} className={`bg-white rounded-[4px] ${product ? "w-10 h-7" : "w-12 h-8 border border-light-outline-variant/70"} flex items-center justify-center overflow-hidden`}>
+    <ul className={`grid w-full grid-cols-6 justify-items-center gap-1.5 ${product ? "" : "lg:grid-cols-12 lg:max-w-[720px]"}`} aria-label="Accepted payment methods">
+      {logos.map((logo) => <li key={logo.id} className="aspect-[3/2] w-full max-w-12 overflow-hidden rounded-[4px] bg-white">
         <Image src={logo.src} alt={logo.alt} width={48} height={32} className="w-full h-full object-contain" />
       </li>)}
     </ul>
-    {product && preview && <p className="font-body text-label-sm text-light-on-surface-variant mt-2">Development preview. Payment methods and live checkout are not yet confirmed.</p>}
   </div>;
 }

@@ -4,6 +4,7 @@ import { PRODUCT_EDITORIAL, SALE_ABOUT_COPY, type ProductEditorialCopy } from "@
 
 export type Collection = "Floral" | "Animals" | "Abstract";
 export type CatalogProduct = ProductItem & {
+  compareAtPrice: string;
   editorial: ProductEditorialCopy;
   collection: Collection;
   size: "Small" | "Medium" | "Large";
@@ -15,19 +16,20 @@ export type CatalogProduct = ProductItem & {
   released: number;
 };
 
-const details: Record<string, Pick<CatalogProduct, "collection" | "size" | "shape" | "color" | "available" | "bestseller" | "newArrival" | "released">> = {
-  "daisy-days": { collection: "Floral", size: "Small", shape: "Organic", color: "Green", available: true, bestseller: true, newArrival: true, released: 12 },
-  "wild-thing": { collection: "Animals", size: "Medium", shape: "Organic", color: "Pink", available: true, bestseller: true, newArrival: true, released: 11 },
-  "color-play": { collection: "Abstract", size: "Medium", shape: "Organic", color: "Purple", available: true, bestseller: false, newArrival: true, released: 10 },
-  "cozy-cat": { collection: "Animals", size: "Small", shape: "Organic", color: "Yellow", available: true, bestseller: true, newArrival: true, released: 9 },
-  "daydream-cloud": { collection: "Abstract", size: "Medium", shape: "Organic", color: "Blue", available: true, bestseller: false, newArrival: false, released: 8 },
-  "wavy-checker": { collection: "Abstract", size: "Large", shape: "Rectangle", color: "Purple", available: true, bestseller: true, newArrival: false, released: 7 },
-  "tea-time-tuft": { collection: "Floral", size: "Small", shape: "Round", color: "Pink", available: true, bestseller: false, newArrival: false, released: 6 },
-  "sunny-tiger": { collection: "Animals", size: "Large", shape: "Organic", color: "Yellow", available: true, bestseller: true, newArrival: false, released: 5 },
-  "berry-sweet": { collection: "Floral", size: "Small", shape: "Organic", color: "Pink", available: true, bestseller: false, newArrival: false, released: 4 },
-  "hypno-swirl": { collection: "Abstract", size: "Medium", shape: "Round", color: "Purple", available: true, bestseller: false, newArrival: false, released: 3 },
-  "tulip-arch": { collection: "Floral", size: "Large", shape: "Rectangle", color: "Green", available: true, bestseller: false, newArrival: false, released: 2 },
-  "happy-frog": { collection: "Animals", size: "Medium", shape: "Organic", color: "Green", available: false, bestseller: false, newArrival: false, released: 1 },
+// Temporary comparison prices for layout review; replace with verified prices before launch.
+const details: Record<string, Pick<CatalogProduct, "compareAtPrice" | "collection" | "size" | "shape" | "color" | "available" | "bestseller" | "newArrival" | "released">> = {
+  "daisy-days": { compareAtPrice: "$119.00", collection: "Floral", size: "Small", shape: "Organic", color: "Green", available: true, bestseller: true, newArrival: true, released: 12 },
+  "wild-thing": { compareAtPrice: "$169.00", collection: "Animals", size: "Medium", shape: "Organic", color: "Pink", available: true, bestseller: true, newArrival: true, released: 11 },
+  "color-play": { compareAtPrice: "$129.00", collection: "Abstract", size: "Medium", shape: "Organic", color: "Purple", available: true, bestseller: false, newArrival: true, released: 10 },
+  "cozy-cat": { compareAtPrice: "$159.00", collection: "Animals", size: "Small", shape: "Organic", color: "Yellow", available: true, bestseller: true, newArrival: true, released: 9 },
+  "daydream-cloud": { compareAtPrice: "$99.00", collection: "Abstract", size: "Medium", shape: "Organic", color: "Blue", available: true, bestseller: false, newArrival: false, released: 8 },
+  "wavy-checker": { compareAtPrice: "$110.00", collection: "Abstract", size: "Large", shape: "Rectangle", color: "Purple", available: true, bestseller: true, newArrival: false, released: 7 },
+  "tea-time-tuft": { compareAtPrice: "$99.00", collection: "Floral", size: "Small", shape: "Round", color: "Pink", available: true, bestseller: false, newArrival: false, released: 6 },
+  "sunny-tiger": { compareAtPrice: "$128.00", collection: "Animals", size: "Large", shape: "Organic", color: "Yellow", available: true, bestseller: true, newArrival: false, released: 5 },
+  "berry-sweet": { compareAtPrice: "$99.00", collection: "Floral", size: "Small", shape: "Organic", color: "Pink", available: true, bestseller: false, newArrival: false, released: 4 },
+  "hypno-swirl": { compareAtPrice: "$109.00", collection: "Abstract", size: "Medium", shape: "Round", color: "Purple", available: true, bestseller: false, newArrival: false, released: 3 },
+  "tulip-arch": { compareAtPrice: "$111.00", collection: "Floral", size: "Large", shape: "Rectangle", color: "Green", available: true, bestseller: false, newArrival: false, released: 2 },
+  "happy-frog": { compareAtPrice: "$89.00", collection: "Animals", size: "Medium", shape: "Organic", color: "Green", available: false, bestseller: false, newArrival: false, released: 1 },
 };
 
 const saleProducts: ProductItem[] = SALE_ITEMS.map((item, index) => {

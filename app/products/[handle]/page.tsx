@@ -40,9 +40,9 @@ async function ProductDetailContent({ params }: { params: Promise<{ handle: stri
 
   return (
       <main className="flex-1">
-        <section className="w-full bg-warm-cream py-section-sm">
+        <section className="w-full bg-warm-cream pt-5 pb-6 md:pt-7 md:pb-7">
           <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin">
-            <div className="mb-gutter-lg">
+            <div className="mb-2 md:mb-3">
               <Link
                 href="/products"
                 className="inline-flex items-center gap-gutter-sm font-body text-label-lg text-soft-black uppercase hover:text-light-secondary transition-colors"
@@ -64,8 +64,8 @@ async function ProductDetailContent({ params }: { params: Promise<{ handle: stri
 function ProductDetailSkeleton() {
   return (
     <main className="flex-1" aria-label="Loading product">
-      <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin py-section-sm">
-        <div className="h-4 w-28 bg-light-surface-container mb-gutter-lg animate-pulse" />
+      <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin pt-5 pb-6 md:pt-7 md:pb-7">
+        <div className="h-4 w-28 bg-light-surface-container mb-2 md:mb-3 animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
           <div className="aspect-square bg-light-surface-container-low animate-pulse" />
           <div className="py-gutter-md space-y-gutter-lg">

@@ -11,9 +11,10 @@ interface ProductCardProps {
   product: ProductItem;
   collectionLabel?: string;
   available?: boolean;
+  showRating?: boolean;
 }
 
-export function ProductCard({ product, collectionLabel, available = true }: ProductCardProps) {
+export function ProductCard({ product, collectionLabel, available = true, showRating = true }: ProductCardProps) {
   const addProduct = useCartStore((state) => state.addProduct);
   const [limitReached, setLimitReached] = useState(false);
   const filledStars = Math.round(product.rating);
@@ -46,10 +47,10 @@ export function ProductCard({ product, collectionLabel, available = true }: Prod
           <Link href={`/products/${product.handle}`} className="font-body text-title-md text-soft-black uppercase hover:text-light-secondary transition-colors"><h3>{product.title}</h3></Link>
           <p className="font-body text-body-md text-light-on-surface-variant tabular-nums shrink-0">{product.price}</p>
         </div>
-        <div className="flex items-center gap-1.5" aria-label={`Rated ${product.rating} out of 5 stars (${product.reviewCount} reviews, development data)`}>
+        {showRating && <div className="flex items-center gap-1.5" aria-label={`Rated ${product.rating} out of 5 stars (${product.reviewCount} reviews, development data)`}>
           <div className="flex items-center gap-0.5 text-soft-black">{Array.from({ length: 5 }).map((_, index) => <Star key={index} className="w-3 h-3" fill={index < filledStars ? "currentColor" : "none"} aria-hidden="true" />)}</div>
           <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">({product.reviewCount})</span>
-        </div>
+        </div>}
       </div>
     </article>
   );
