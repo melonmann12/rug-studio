@@ -20,7 +20,7 @@ export default function ProductDetailPage({
   params: Promise<{ handle: string }>;
 }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[linear-gradient(to_bottom,#FDF4F4_0%,#FFFFFF_420px,#FFFFFF_100%)]">
+    <div className="min-h-screen flex flex-col bg-white">
       <SiteHeader />
       <Suspense fallback={<ProductDetailSkeleton />}>
         <ProductDetailContent params={params} />
@@ -40,9 +40,9 @@ async function ProductDetailContent({ params }: { params: Promise<{ handle: stri
 
   return (
       <main className="flex-1">
-        <section className="w-full pt-4 pb-8 md:pt-5 md:pb-10">
-          <div className="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12">
-            <div className="mb-2 md:mb-3">
+        <section className="w-full pt-3 md:pt-4">
+          <div className="max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="mb-1.5 md:mb-2">
               <Link
                 href="/products"
                 className="inline-flex items-center gap-gutter-sm font-body text-label-lg text-soft-black uppercase hover:text-light-secondary transition-colors"
@@ -64,14 +64,14 @@ async function ProductDetailContent({ params }: { params: Promise<{ handle: stri
 function ProductDetailSkeleton() {
   return (
     <main className="flex-1" aria-label="Loading product">
-      <div className="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 pt-4 pb-8 md:pt-5 md:pb-10">
-        <div className="h-4 w-28 bg-light-surface-container mb-2 md:mb-3 animate-pulse" />
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10 pt-3 md:pt-4">
+        <div className="h-4 w-28 bg-light-surface-container mb-1.5 md:mb-2 animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
-          <div className="aspect-square bg-light-surface-container-low animate-pulse" />
+          <div className="aspect-square bg-neutral-surface animate-pulse" />
           <div className="py-gutter-md space-y-gutter-lg">
             <div className="h-8 w-3/4 bg-light-surface-container animate-pulse" />
             <div className="h-5 w-1/3 bg-light-surface-container animate-pulse" />
-            <div className="h-20 w-full bg-light-surface-container-low animate-pulse" />
+            <div className="h-20 w-full bg-neutral-surface animate-pulse" />
           </div>
         </div>
       </div>

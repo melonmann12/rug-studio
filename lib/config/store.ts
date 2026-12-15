@@ -1,7 +1,7 @@
 /** Storefront configuration. Unconfirmed values stay private to the development checklist. */
 export const STORE_CONFIG = {
-  brandName: "RUG STUDIO",
-  wordmark: "rug studio.",
+  brandName: "SOOSHII",
+  wordmark: "SOOSHII",
   copyrightYear: new Date().getFullYear(),
   storeDomain: null as string | null,
   legalOperator: {

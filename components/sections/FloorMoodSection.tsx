@@ -1,60 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { FLOOR_MOOD_CATEGORIES } from "@/lib/data/homepage";
-import { YellowStarburst } from "@/components/ui/Graphics";
-import { RevealSection } from "@/components/ui/MotionPrimitives";
+import { Asterisk } from "@/components/ui/ElectricGraphics";
 
-export function FloorMoodSection() {
-  return (
-    <section
-      id="categories"
-      className="w-full bg-warm-cream py-section-md overflow-hidden"
-    >
-      <RevealSection className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg relative">
-          <h2 className="font-headline text-display-lg text-soft-black uppercase max-w-2xl text-balance">
-            FIND YOUR FLOOR MOOD.
-          </h2>
-          <div className="flex items-center gap-gutter-md">
-            <YellowStarburst className="hidden md:block w-7 h-7 text-butter-yellow shrink-0" />
-            <p className="font-body text-body-md text-light-on-surface-variant max-w-xs text-pretty">
-              Tufted by hand in small batches. Pick a mood to anchor your room.
-            </p>
-          </div>
-        </div>
+function CollectionImage({ src, alt }: { src: string; alt: string }) { return <div className="flex aspect-square items-center justify-center overflow-hidden border border-ink-black bg-white p-4"><Image src={src} alt={alt} width={430} height={430} loading="eager" className="h-full w-full object-contain" /></div>; }
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg pt-gutter-md items-center">
-          {FLOOR_MOOD_CATEGORIES.map((category) => (
-            <a
-              key={category.id}
-              href={category.href}
-              className={`group relative flex flex-col justify-between ${category.bgColorClass} text-soft-black p-gutter-lg min-h-60 rounded-xs ${category.rotationClass} ${category.offsetClass ?? ""} hover:rotate-0 transition-transform duration-250 ease-card-hover overflow-visible`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-mono-sm uppercase tabular-nums">
-                  {category.indexLabel}
-                </span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </div>
-
-              <div className="my-gutter-sm flex items-center justify-center lg:-mx-4">
-                <Image
-                  src={category.imageSrc}
-                  alt={category.imageAlt}
-                  width={150}
-                  height={150}
-                  className="w-32 h-32 sm:w-36 sm:h-36 object-contain transition-transform duration-250 ease-card-hover group-hover:scale-105"
-                />
-              </div>
-
-              <h3 className="font-headline text-headline-md text-soft-black uppercase">
-                {category.title}
-              </h3>
-            </a>
-          ))}
-        </div>
-      </RevealSection>
-    </section>
-  );
-}
-
+export function FloorMoodSection() { return <section id="collections-home" className="bg-neutral-surface bg-studio-grid-light py-12 text-ink-black md:py-20 border-t border-ink-black"><div className="mx-auto max-w-[1360px] px-page-margin-mobile md:px-page-margin"><div className="mb-8 flex items-end justify-between gap-4"><h2 className="font-headline text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.04] tracking-[-.025em] uppercase">FIND YOUR<br />FLOOR MOOD.</h2><Asterisk className="h-12 w-12 shrink-0 text-vermilion md:h-16 md:w-16" /></div><div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6"><Link href="/collections/floral" className="group flex flex-col justify-between gap-5 border border-ink-black bg-lavender p-5 transition-colors hover:bg-acid-lime lg:col-span-5 lg:p-6"><div className="flex items-start justify-between"><h3 className="font-headline text-[clamp(1.75rem,3vw,2.25rem)] uppercase">FLORAL</h3><ArrowUpRight size={22} /></div><CollectionImage src="/images/daisy-days.svg" alt="Floral rug artwork" /><p className="text-body-md">Botanical silhouettes sculpted in plush wool.</p></Link><div className="grid grid-cols-2 gap-4 lg:col-span-7 lg:grid-cols-7 lg:gap-6"><Link href="/collections/animals" className="group col-span-2 grid items-center gap-4 border border-ink-black bg-hot-pink p-5 transition-colors hover:bg-acid-lime sm:grid-cols-2 lg:col-span-7 lg:grid-cols-12 lg:p-6"><div className="flex h-full flex-col justify-between sm:col-span-1 lg:col-span-6"><h3 className="font-headline text-[clamp(1.75rem,3vw,2.25rem)] uppercase">ANIMALS</h3><p className="mt-5 text-body-md">Bold, untamed studio creatures with graphic attitude.</p></div><div className="sm:col-span-1 lg:col-span-6"><CollectionImage src="/images/wild-thing.svg" alt="Animals rug artwork" /></div></Link><Link href="/collections/abstract" className="group col-span-1 flex min-w-0 flex-col justify-between gap-4 border border-ink-black bg-electric-blue bg-studio-grid-blue p-4 text-white transition-colors hover:bg-ink-black lg:col-span-4 lg:p-6"><div className="flex items-start justify-between gap-1"><h3 className="font-headline text-[clamp(1.1rem,2.8vw,2.25rem)] uppercase">ABSTRACT</h3><ArrowUpRight size={18} className="shrink-0" /></div><div className="mt-auto"><CollectionImage src="/images/color-play.svg" alt="Abstract rug artwork" /></div></Link><Link href="/custom-rugs" className="group col-span-1 flex min-w-0 flex-col justify-between gap-6 border border-ink-black bg-ink-black p-4 text-white transition-colors hover:bg-vermilion hover:text-ink-black lg:col-span-3 lg:p-6"><h3 className="font-headline text-[clamp(1.1rem,2.8vw,2.25rem)] leading-tight uppercase text-acid-lime group-hover:text-ink-black">CUSTOM<br />RUGS</h3><div><p className="text-body-md">Your sketch, tufted to order in our studio.</p><span className="mt-5 inline-block text-label-sm uppercase underline underline-offset-4">Start custom →</span></div></Link></div></div></div></section>; }

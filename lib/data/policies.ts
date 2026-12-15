@@ -3,7 +3,7 @@ import type { PolicySection } from "@/components/layout/PolicyLayout";
 export const SHIPPING_SECTIONS: PolicySection[] = [
   { id: "processing", title: "Production and processing times", paragraphs: ["Rug preparation times can differ by product and size. Confirmed production and dispatch estimates will be shown before a live order can be placed. No fixed processing window has been approved yet."] },
   { id: "times", title: "Estimated shipping times", paragraphs: ["Transit estimates will depend on the destination and service offered at checkout. These are not confirmed for the development storefront. Any future estimate will be separate from preparation time."] },
-  { id: "destinations", title: "Shipping destinations", paragraphs: ["The locations served by RUG STUDIO have not been finalized. Available destinations will be confirmed during the live checkout setup."] },
+  { id: "destinations", title: "Shipping destinations", paragraphs: ["The locations served by SOOSHII have not been finalized. Available destinations will be confirmed during the live checkout setup."] },
   { id: "rates", title: "Shipping rates", paragraphs: ["Shipping charges and any free-shipping thresholds have not been approved. Rates will be provided before payment in the hosted checkout when commerce is connected."] },
   { id: "customs", title: "International customs and duties", paragraphs: ["International orders may involve import charges or local taxes. Whether these are collected at checkout or upon delivery must be confirmed for each destination before launch."] },
   { id: "issues", title: "Delivery issues", paragraphs: ["If a live order is damaged, incorrect, or appears missing, contact customer support with your order details and any helpful photographs. The resolution process and deadlines are awaiting approval."], links: [{ label: "Contact us", href: "/contact" }, { label: "Returns and refunds", href: "/returns" }] },
@@ -34,7 +34,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
   { id: "providers", title: "Third-party service providers", paragraphs: ["Production providers for payment, marketing, tracking, analytics, and inquiry handling have not all been selected. This section must be completed before those services launch."] },
   { id: "retention", title: "Data retention", paragraphs: ["No production retention schedule has been approved. Locally stored cart data remains in the browser until it is cleared by the shopper or browser, subject to browser settings."] },
   { id: "rights", title: "Customer privacy rights", paragraphs: ["Privacy rights vary by location. The final policy will explain how to make applicable access, correction, or deletion requests once a live support channel and data flows are confirmed."] },
-  { id: "contact", title: "Contact information", paragraphs: ["A dedicated support email has not been confirmed for RUG STUDIO. The Contact page is currently a development-only form preview."], links: [{ label: "Contact page", href: "/contact" }] },
+  { id: "contact", title: "Contact information", paragraphs: ["A dedicated support email has not been confirmed for SOOSHII. The Contact page is currently a development-only form preview."], links: [{ label: "Contact page", href: "/contact" }] },
   { id: "updates", title: "Policy updates", paragraphs: ["When this policy is approved, an effective date will be shown here. Material changes to live data processing will require an updated notice."] },
 ];
 
@@ -50,5 +50,5 @@ export const TERMS_SECTIONS: PolicySection[] = [
   { id: "returns", title: "Returns and refunds", paragraphs: ["Cancellation, return, and refund conditions are being finalized. Applicable consumer rights remain unaffected by this draft."], links: [{ label: "Returns and refunds", href: "/returns" }] },
   { id: "property", title: "Intellectual property", paragraphs: ["Storefront copy, graphics, and imagery should be used only with appropriate rights. Specific ownership and permitted-use terms require legal review."] },
   { id: "updates", title: "Policy updates", paragraphs: ["Approved terms and their effective date will be published before live checkout is enabled. See the privacy draft for planned data handling."], links: [{ label: "Privacy policy", href: "/privacy-policy" }] },
-  { id: "contact", title: "Contact information", paragraphs: ["A RUG STUDIO support address has not been confirmed. The Contact page is currently a development-only form preview."], links: [{ label: "Contact page", href: "/contact" }] },
+  { id: "contact", title: "Contact information", paragraphs: ["A SOOSHII support address has not been confirmed. The Contact page is currently a development-only form preview."], links: [{ label: "Contact page", href: "/contact" }] },
 ];

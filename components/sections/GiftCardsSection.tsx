@@ -28,7 +28,7 @@ export function GiftCardsSection() {
                 />
                 <div className="relative z-10 flex items-center justify-between">
                   <span className="font-headline text-title-lg text-soft-black">
-                    rug studio.
+                    SOOSHII
                   </span>
                   <span className="font-mono text-mono-sm uppercase">
                     GIFT CARD

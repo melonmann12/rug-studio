@@ -3,109 +3,33 @@
 import { useCallback, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { PRIMARY_NAV_LINKS, UTILITY_NAV_LINKS } from "@/lib/data/homepage";
+import { PRIMARY_NAV_LINKS } from "@/lib/data/homepage";
 import { useCartStore, cartCount } from "@/lib/store/useCartStore";
 import { SearchOverlay } from "@/components/search/SearchOverlay";
 
-export function SiteHeader() {
+export function SiteHeader({ integrated = false }: { integrated?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
   const bagCount = useCartStore((state) => cartCount(state.lines));
   const openDrawer = useCartStore((state) => state.openDrawer);
 
-  return (
-    <header className="w-full bg-warm-cream border-b border-light-outline-variant relative z-40">
-      <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin py-3.5 flex items-center justify-between gap-gutter-lg">
-        <Link
-          href="/"
-          className="font-headline text-title-lg text-soft-black tracking-tight shrink-0"
-        >
-          rug studio.
-        </Link>
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-gutter-xl"
-        >
-          {PRIMARY_NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="font-body text-label-lg text-soft-black uppercase hover:text-light-secondary transition-colors duration-150 ease-state-change"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-gutter-md md:gap-gutter-lg shrink-0">
-          {UTILITY_NAV_LINKS.map((link) => link.label === "SEARCH" ? <button key={link.label} type="button" onClick={() => setSearchOpen(true)} className="hidden sm:inline-flex font-body text-label-lg text-soft-black uppercase hover:text-light-secondary">SEARCH</button> : (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="hidden sm:inline-flex font-body text-label-lg text-soft-black uppercase hover:text-light-secondary transition-colors duration-150 ease-state-change"
-            >
-              {link.label}
-            </Link>
-          ))}
-
-          <button
-            type="button"
-            onClick={openDrawer}
-            aria-label={`Shopping bag with ${bagCount} items`}
-            className="font-body text-label-lg text-soft-black uppercase hover:text-light-secondary transition-colors duration-150 ease-state-change tabular-nums"
-          >
-            BAG ({bagCount})
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 text-soft-black hover:text-light-secondary transition-colors duration-150"
-          >
-            {mobileMenuOpen ? (
-              <X className="w-5 h-5" aria-hidden="true" />
-            ) : (
-              <Menu className="w-5 h-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
+  return <header className={`relative z-40 w-full ${integrated ? "text-white" : "border-b border-neutral-surface bg-white text-electric-blue"}`}>
+    <div className={`mx-auto flex max-w-[1360px] items-center justify-between gap-3 px-page-margin-mobile md:px-page-margin ${integrated ? "py-4 md:pt-6 md:pb-4" : "py-3 md:py-4"}`}>
+      <Link href="/" className="shrink-0 font-headline text-[22px] leading-none uppercase tracking-[-.04em] md:text-2xl">SOOSHII</Link>
+      <nav aria-label="Primary navigation" className={`hidden items-center gap-1 rounded-full border px-4 py-1 lg:flex ${integrated ? "border-white/50" : "border-electric-blue"}`}>
+        {PRIMARY_NAV_LINKS.map(link => <Link key={link.href} href={link.href} className={`rounded-full px-3 py-2 text-label-sm uppercase transition-colors ${integrated ? "hover:bg-acid-lime hover:text-ink-black" : "hover:bg-electric-blue hover:text-white"}`}>{link.label}</Link>)}
+      </nav>
+      <div className="flex shrink-0 items-center gap-3 md:gap-4">
+        <button type="button" onClick={() => setSearchOpen(true)} className={`hidden text-label-sm uppercase sm:block ${integrated ? "hover:text-acid-lime" : "hover:text-ink-black"}`}>Search</button>
+        <button type="button" onClick={openDrawer} aria-label={`Shopping bag with ${bagCount} items`} className={`rounded-full px-4 py-2 text-label-sm uppercase tabular-nums transition-colors ${integrated ? "bg-white text-ink-black hover:bg-acid-lime" : "bg-electric-blue text-white hover:bg-ink-black"}`}>Bag ({bagCount})</button>
+        <button type="button" onClick={() => setMobileMenuOpen(open => !open)} aria-expanded={mobileMenuOpen} aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"} className="flex h-10 w-10 items-center justify-center lg:hidden">{mobileMenuOpen ? <X size={23} /> : <Menu size={23} />}</button>
       </div>
-
-      {mobileMenuOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          className="md:hidden border-t border-light-outline-variant bg-warm-cream px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md"
-        >
-          {PRIMARY_NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-body text-label-lg text-soft-black uppercase py-gutter-xs hover:text-light-secondary transition-colors"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <div className="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-lg">
-            {UTILITY_NAV_LINKS.map((link) => link.label === "SEARCH" ? <button key={link.label} type="button" onClick={() => { setSearchOpen(true); setMobileMenuOpen(false); }} className="font-body text-label-lg text-soft-black uppercase text-left">SEARCH</button> : (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="font-body text-label-lg text-soft-black uppercase hover:text-light-secondary transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
-      )}
-      <SearchOverlay open={searchOpen} close={closeSearch} />
-    </header>
-  );
+    </div>
+    {mobileMenuOpen && <nav aria-label="Mobile navigation" className={`border-t px-page-margin-mobile py-3 lg:hidden ${integrated ? "border-white/30 bg-electric-blue" : "border-neutral-surface bg-white"}`}>
+      {PRIMARY_NAV_LINKS.map(link => <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className={`block border-b py-3 text-label-lg uppercase ${integrated ? "border-white/20" : "border-neutral-surface"}`}>{link.label}</Link>)}
+      <button type="button" onClick={() => { setSearchOpen(true); setMobileMenuOpen(false); }} className="block py-3 text-label-lg uppercase">Search</button>
+    </nav>}
+    <SearchOverlay open={searchOpen} close={closeSearch} />
+  </header>;
 }
-

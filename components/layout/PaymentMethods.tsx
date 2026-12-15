@@ -21,12 +21,12 @@ export function PaymentMethods({ variant = "footer" }: { variant?: "footer" | "p
   if (!logos.length) return null;
   const product = variant === "product";
 
-  return <div className={product ? "pt-1" : "pb-4 border-b border-dark-outline-variant"}>
-    <p className={`uppercase mb-2 ${product ? "text-[10px] font-medium tracking-[0.06em] text-light-on-surface-variant" : "font-mono text-mono-sm text-dark-on-surface-variant"}`}>
+  return <div className={product ? "pt-1" : "border-b border-white/20 pb-6"}>
+    <p className={`uppercase mb-2 ${product ? "font-body text-[11px] font-medium tracking-normal text-light-on-surface-variant" : "text-center font-body text-[11px] font-medium tracking-normal text-dark-on-surface-variant"}`}>
       {product ? "SECURE CHECKOUT WITH" : "Accepted payment methods"}
     </p>
-    <ul className={`grid w-full grid-cols-6 justify-items-center ${product ? "gap-1" : "gap-1.5 lg:grid-cols-12 lg:max-w-[720px]"}`} aria-label="Accepted payment methods">
-      {logos.map((logo) => <li key={logo.id} className={`aspect-[3/2] w-full overflow-hidden rounded-[4px] bg-white ${product ? "max-w-10" : "max-w-12"}`}>
+    <ul className={`grid w-full grid-cols-6 justify-items-center ${product ? "gap-1" : "mx-auto max-w-[720px] gap-1.5 lg:grid-cols-12 lg:gap-2"}`} aria-label="Accepted payment methods">
+      {logos.map((logo) => <li key={logo.id} className={`aspect-[3/2] w-full overflow-hidden bg-white ${product ? "max-w-10" : "max-w-12"}`}>
         <Image src={logo.src} alt={logo.alt} width={product ? 40 : 48} height={product ? 27 : 32} className="w-full h-full object-contain" />
       </li>)}
     </ul>

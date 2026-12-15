@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Star, X } from "lucide-react";
-import { ScallopedCardBg, YellowStarburst } from "@/components/ui/Graphics";
 import type { ProductReview } from "@/lib/data/productReviews";
 
 export function ProductReviews({ reviews }: { reviews: readonly ProductReview[] }) {
@@ -10,7 +9,6 @@ export function ProductReviews({ reviews }: { reviews: readonly ProductReview[] 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedReview, setSelectedReview] = useState<ProductReview | null>(null);
-  const colors = ["text-bubblegum-pink", "text-lavender", "text-butter-yellow"] as const;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -44,11 +42,11 @@ export function ProductReviews({ reviews }: { reviews: readonly ProductReview[] 
   }
 
   return (
-    <section aria-labelledby="product-reviews" className="w-full bg-warm-cream py-5 md:py-6">
+    <section id="product-reviews" aria-labelledby="product-reviews-heading" className="w-full bg-white py-5 md:py-6">
       <div className="mx-auto max-w-[960px]">
         <div className="mb-3 flex items-center gap-2 px-gutter-lg md:px-page-margin">
-          <h2 id="product-reviews" className="font-headline text-display-md uppercase">Good words.</h2>
-          <YellowStarburst className="h-6 w-6 text-butter-yellow pointer-events-none" />
+          <h2 id="product-reviews-heading" className="font-headline text-display-md uppercase">Customer reviews.</h2>
+
         </div>
         <div
           ref={trackRef}
@@ -58,7 +56,7 @@ export function ProductReviews({ reviews }: { reviews: readonly ProductReview[] 
           onScroll={updateActiveIndex}
           className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-gutter-lg pb-2 scroll-smooth scroll-px-gutter-lg focus-visible:outline-2 focus-visible:outline-soft-black [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-page-margin md:pb-0"
         >
-          {reviews.map((review, index) => <ReviewCard key={review.name} review={review} color={colors[index % colors.length]} onOpen={() => setSelectedReview(review)} />)}
+          {reviews.map((review) => <ReviewCard key={review.name} review={review} onOpen={() => setSelectedReview(review)} />)}
         </div>
         <div className="mt-1 flex justify-center gap-1 md:hidden" aria-label="Choose a review">
           {reviews.map((review, index) => (
@@ -78,11 +76,11 @@ export function ProductReviews({ reviews }: { reviews: readonly ProductReview[] 
         aria-labelledby="full-review-title"
         aria-describedby="full-review-body"
         onClose={() => setSelectedReview(null)}
-        className="fixed inset-0 m-0 h-dvh max-h-dvh w-screen max-w-none overflow-y-auto bg-warm-cream p-0 text-soft-black backdrop:bg-soft-black/65 md:m-auto md:h-auto md:max-h-[80dvh] md:w-[min(90vw,640px)] md:rounded-[16px_6px_20px_8px]"
+        className="fixed inset-0 m-0 h-dvh max-h-dvh w-screen max-w-none overflow-y-auto bg-white p-0 text-soft-black backdrop:bg-soft-black/65 md:m-auto md:h-auto md:max-h-[80dvh] md:w-[min(90vw,640px)] "
       >
         {selectedReview && <div className="mx-auto flex min-h-full max-w-xl flex-col px-6 py-7 sm:px-10 sm:py-9">
           <button type="button" onClick={() => setSelectedReview(null)} aria-label="Close full review" className="ml-auto flex h-9 w-9 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-black"><X size={22} aria-hidden="true" /></button>
-          <p className="mt-8 font-mono text-mono-sm uppercase md:mt-4">{selectedReview.name}</p>
+          <p className="mt-8 font-body text-body-md md:mt-4">{selectedReview.name}</p>
           <ReviewStars rating={selectedReview.rating} className="mt-3" />
           <h2 id="full-review-title" className="mt-5 font-headline text-display-md uppercase">{selectedReview.title}</h2>
           <p id="full-review-body" className="mt-4 font-body text-body-lg">{selectedReview.body}</p>
@@ -92,7 +90,7 @@ export function ProductReviews({ reviews }: { reviews: readonly ProductReview[] 
   );
 }
 
-function ReviewCard({ review, color, onOpen }: { review: ProductReview; color: string; onOpen: () => void }) {
+function ReviewCard({ review, onOpen }: { review: ProductReview; onOpen: () => void }) {
   const bodyRef = useRef<HTMLParagraphElement>(null);
   const [truncated, setTruncated] = useState(false);
 
@@ -106,15 +104,15 @@ function ReviewCard({ review, color, onOpen }: { review: ProductReview; color: s
     return () => observer.disconnect();
   }, [review.body]);
 
-  return <article className="relative grid w-[calc(100vw-5rem)] max-w-[265px] shrink-0 snap-start md:w-full md:max-w-[245px] md:justify-self-center">
+  return <article className="relative grid border border-light-outline-variant bg-neutral-surface w-[calc(100vw-5rem)] max-w-[265px] shrink-0 snap-start md:w-full md:max-w-[245px] md:justify-self-center">
     <span aria-hidden="true" className="col-start-1 row-start-1 aspect-[5/6]" />
-    <ScallopedCardBg portrait strokeWidth={1.75} className={`pointer-events-none absolute inset-0 h-full w-full ${color}`} />
+
     <div className="relative z-10 col-start-1 row-start-1 flex flex-col px-6 py-6 text-soft-black">
       <ReviewStars rating={review.rating} />
       <h3 className="mt-3 font-headline text-headline-md uppercase">{review.title}</h3>
       <p ref={bodyRef} className="mt-2 line-clamp-3 font-body text-body-lg">{review.body}</p>
       {truncated && <button type="button" onClick={onOpen} className="mt-1 self-start font-body text-label-lg uppercase underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-black">See more</button>}
-      <p className="mt-auto pt-3 font-mono text-mono-sm uppercase">{review.name}</p>
+      <p className="mt-auto pt-3 font-body text-body-md">{review.name}</p>
     </div>
   </article>;
 }

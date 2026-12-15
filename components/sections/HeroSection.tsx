@@ -1,73 +1,19 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { HERO_CONTENT } from "@/lib/data/homepage";
-import { HandDrawnUnderline, PinkFlower } from "@/components/ui/Graphics";
-import { FloatGraphic } from "@/components/ui/MotionPrimitives";
+import { LightningBolt, Starburst } from "@/components/ui/ElectricGraphics";
 
 export function HeroSection() {
-  return (
-    <section className="w-full bg-warm-cream overflow-hidden">
-      <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin pt-6 pb-section-md relative">
-        <p className="font-body text-label-lg text-soft-black uppercase mb-gutter-sm relative z-10">
-          {HERO_CONTENT.eyebrow}
-        </p>
-
-        <div className="relative min-h-[270px] lg:min-h-[350px] flex flex-col justify-center">
-          {/* Pink Organic Flower (upper-right, full silhouette visible) */}
-          <FloatGraphic
-            amplitude={5}
-            duration={6}
-            className="lg:absolute lg:right-2 lg:-top-4 self-end mb-gutter-sm lg:mb-0 z-30 pointer-events-none"
-          >
-            <PinkFlower className="w-20 h-20 md:w-28 md:h-28 text-bubblegum-pink" />
-          </FloatGraphic>
-
-          {/* Oversized Display Headline */}
-          <h1 className="font-display text-display-hero text-soft-black uppercase select-none relative z-10 lg:w-3/4">
-            {HERO_CONTENT.headlineLines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </h1>
-
-          {/* Hand-drawn pink underline beneath headline */}
-          <HandDrawnUnderline className="w-44 sm:w-56 md:w-[300px] h-6 mt-gutter-sm text-bubblegum-pink relative z-10" />
-
-          {/* Floating Lavender & Yellow Tufted Rug slightly overlapping typography on desktop */}
-          <FloatGraphic
-            amplitude={6}
-            duration={7}
-            delay={0.4}
-            className="mt-gutter-md lg:mt-0 lg:absolute lg:right-6 lg:bottom-0 w-full max-w-[240px] sm:max-w-[280px] lg:w-[330px] xl:w-[360px] mx-auto lg:mx-0 z-20 pointer-events-none"
-          >
-            <Image
-              src={HERO_CONTENT.rugImageSrc}
-              alt={HERO_CONTENT.rugImageAlt}
-              width={360}
-              height={274}
-              priority
-              className="w-full h-auto object-contain"
-            />
-          </FloatGraphic>
-        </div>
-
-        {/* Hero Bottom Row: CTA Bottom-Left & Supporting Text Bottom-Right */}
-        <div className="mt-gutter-lg pt-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md relative z-30">
-          <a
-            href={HERO_CONTENT.ctaHref}
-            className="inline-flex items-center justify-center gap-gutter-sm bg-soft-black text-warm-cream px-6 py-3 rounded-none uppercase font-body text-label-lg transition-colors duration-150 ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-soft-black"
-          >
-            <span>{HERO_CONTENT.ctaLabel}</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
-
-          <p className="font-body text-label-lg text-soft-black uppercase text-left sm:text-right">
-            {HERO_CONTENT.supportingText}
-          </p>
-        </div>
+  return <section className="electric-hero text-white">
+    <div className="relative mx-auto max-w-[1360px] px-page-margin-mobile pb-section-sm pt-8 text-center md:px-page-margin md:pt-8">
+      <div className="relative mx-auto max-w-5xl">
+        <LightningBolt className="pointer-events-none absolute -top-8 left-0 h-12 w-8 text-acid-lime md:left-[10%] md:h-24 md:w-16" />
+        <Starburst className="pointer-events-none absolute right-0 -top-8 h-11 w-11 text-hot-pink md:right-[9%] md:top-6 md:h-20 md:w-20" />
+        <h1 className="relative z-10 mx-auto max-w-5xl font-headline text-[clamp(2rem,7vw,6rem)] leading-[1.06] tracking-[-.03em] uppercase md:leading-[.96]">GOOD RUGS.<br />GOOD MOODS.</h1>
       </div>
-    </section>
-  );
+      <p className="mx-auto mt-6 max-w-xl text-body-lg text-pretty">Independent handmade wool rugs tufted for expressive rooms and people who refuse boring floors.</p>
+      <Link href="/products" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-ink-black bg-acid-lime px-8 py-4 text-label-lg uppercase tracking-wider text-ink-black transition-colors hover:bg-ink-black hover:text-white">Shop all rugs <ArrowRight size={17} aria-hidden="true" /></Link>
+    </div>
+    <div className="mx-auto max-w-[1360px] px-page-margin-mobile md:px-page-margin"><div className="relative h-[280px] overflow-hidden border-x border-t border-ink-black bg-ink-black sm:h-[360px] md:h-[460px]"><Image src="/images/lifestyle-sky-rugs.svg" alt="Illustrated display of colorful handmade rugs" fill priority sizes="(max-width: 1360px) 100vw, 1280px" className="object-cover object-center" /></div></div>
+  </section>;
 }
-

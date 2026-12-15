@@ -5,27 +5,6 @@ import { BrandStatementSection } from "@/components/sections/BrandStatementSecti
 import { FreshDropsSection } from "@/components/sections/FreshDropsSection";
 import { FloorMoodSection } from "@/components/sections/FloorMoodSection";
 import { LifestyleCampaignSection } from "@/components/sections/LifestyleCampaignSection";
-import { SaleItemsSection } from "@/components/sections/SaleItemsSection";
 import { CustomRugsSection } from "@/components/sections/CustomRugsSection";
-import { GiftCardsSection } from "@/components/sections/GiftCardsSection";
 
-export default function HomePage() {
-  return (
-    <div className="min-h-screen flex flex-col bg-warm-cream">
-      <SiteHeader />
-
-      <main id="top" className="flex-1">
-        <HeroSection />
-        <BrandStatementSection />
-        <FreshDropsSection />
-        <FloorMoodSection />
-        <LifestyleCampaignSection />
-        <SaleItemsSection />
-        <CustomRugsSection />
-        <GiftCardsSection />
-      </main>
-
-      <SiteFooter />
-    </div>
-  );
-}
+export default function HomePage() { return <div className="flex min-h-screen flex-col bg-white"><div className="bg-electric-blue bg-studio-grid-blue"><SiteHeader integrated /><HeroSection /></div><main id="top" className="flex-1"><BrandStatementSection /><FreshDropsSection /><FloorMoodSection /><LifestyleCampaignSection /><CustomRugsSection /></main><SiteFooter /></div>; }

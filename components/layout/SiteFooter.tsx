@@ -1,40 +1,19 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { PinkFlower, YellowStarburst } from "@/components/ui/Graphics";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { PaymentMethods } from "@/components/layout/PaymentMethods";
 import { FOOTER_NAV, STORE_CONFIG, legalOperatorDisclosure } from "@/lib/config/store";
 
 export function SiteFooter() {
-  return <footer id="footer-newsletter" className="w-full bg-soft-black text-warm-cream pt-6 md:pt-8 pb-gutter-xl overflow-hidden">
-    <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin">
-      <PaymentMethods />
-      <div className="grid grid-cols-2 lg:grid-cols-[1fr_1.2fr_1.65fr] gap-x-4 gap-y-6 lg:gap-10 pt-5 pb-6 border-b border-dark-outline-variant">
-        {FOOTER_NAV.map((column) => <nav key={column.title} aria-label={column.title}>
-          <h2 className="font-body text-label-lg uppercase mb-gutter-md">{column.title}</h2>
-          <ul className="flex flex-col gap-gutter-sm font-body text-body-md text-dark-on-surface-variant">
-            {column.links.map((link) => <li key={link.href}><Link href={link.href} className="inline-block py-0.5 hover:text-warm-cream transition-colors">{link.label}</Link></li>)}
-          </ul>
-        </nav>)}
-        <section className="col-span-2 lg:col-span-1" aria-labelledby="footer-newsletter-title">
-          <p className="font-mono text-mono-sm uppercase text-dark-on-surface-variant mb-2">GOOD MAIL. GOOD MOODS.</p>
-          <h2 id="footer-newsletter-title" className="font-headline text-headline-lg uppercase">JOIN THE RUG STUDIO COMMUNITY</h2>
-          <p className="font-body text-body-md text-dark-on-surface-variant mt-3 max-w-sm">Be the first to discover new handmade rugs, fresh drops, restocks, and little things to brighten your space.</p>
-          <NewsletterForm />
-          <div className="mt-5 font-body text-body-md text-dark-on-surface-variant">
-            {STORE_CONFIG.supportEmail ? <a className="inline-flex gap-2 items-center hover:text-warm-cream" href={`mailto:${STORE_CONFIG.supportEmail}`}><Mail size={15} aria-hidden="true" />{STORE_CONFIG.supportEmail}</a> : <Link href="/contact" className="inline-flex gap-2 items-center hover:text-warm-cream"><Mail size={15} aria-hidden="true" />Contact customer support</Link>}
-            {STORE_CONFIG.socialLinks.length > 0 && <ul className="flex gap-4 mt-3">{STORE_CONFIG.socialLinks.map((link) => <li key={link.href}><a href={link.href} rel="noopener noreferrer" target="_blank" className="hover:text-warm-cream">{link.label}</a></li>)}</ul>}
-          </div>
-        </section>
+  return <footer id="footer-newsletter" className="w-full overflow-hidden border-t border-ink-black bg-ink-black pb-6 pt-8 text-white md:pt-10">
+    <div className="mx-auto max-w-[1360px] px-page-margin-mobile md:px-page-margin">
+      <PaymentMethods variant="footer" />
+      <div className="grid grid-cols-2 gap-x-5 gap-y-10 border-b border-white/20 py-10 lg:grid-cols-12 lg:gap-8 lg:py-12">
+        {FOOTER_NAV.map(column => <nav key={column.title} aria-label={column.title} className="lg:col-span-3"><h2 className="mb-4 text-label-sm uppercase text-acid-lime">{column.title}</h2><ul className="space-y-2 text-body-md">{column.links.map(link => <li key={link.href}><Link href={link.href} className="hover:text-acid-lime">{link.label}</Link></li>)}</ul></nav>)}
+        <section className="col-span-2 lg:col-span-6" aria-labelledby="footer-newsletter-title"><h2 id="footer-newsletter-title" className="text-label-sm uppercase text-acid-lime">Newsletter</h2><p className="mt-4 max-w-sm text-body-md text-white/80">First access to fresh drops, studio editions, and custom rug slots.</p><NewsletterForm /><div className="mt-5 text-body-md text-white/80">{STORE_CONFIG.supportEmail ? <a className="inline-flex items-center gap-2 hover:text-acid-lime" href={`mailto:${STORE_CONFIG.supportEmail}`}><Mail size={15} />{STORE_CONFIG.supportEmail}</a> : <Link href="/contact" className="inline-flex items-center gap-2 hover:text-acid-lime"><Mail size={15} />Contact customer support</Link>}</div></section>
       </div>
-      <div className="pt-6 flex items-end justify-between gap-gutter-lg relative">
-        <p className="font-display text-display-xl text-warm-cream leading-none tracking-tight select-none">{STORE_CONFIG.wordmark}</p>
-        <div className="hidden sm:flex items-center gap-gutter-md pb-gutter-sm shrink-0"><YellowStarburst className="w-9 h-9 text-butter-yellow" /><PinkFlower className="w-10 h-10 text-bubblegum-pink" /></div>
-      </div>
-      <div className="font-mono text-mono-sm text-dark-on-surface-variant mt-3 flex flex-wrap gap-x-5 gap-y-1">
-        <p>Copyright {STORE_CONFIG.copyrightYear} {STORE_CONFIG.brandName}. All rights reserved.</p>
-        {legalOperatorDisclosure() && <p>{legalOperatorDisclosure()}</p>}
-      </div>
+      <div className="border-b border-white/20 py-5"><div className="space-y-1 font-body text-[12px] font-normal text-white/70"><p>© {STORE_CONFIG.copyrightYear} SOOSHII. All rights reserved.</p>{legalOperatorDisclosure() && <p>{legalOperatorDisclosure()}</p>}</div></div>
+      <p className="overflow-hidden pt-6 text-center font-headline text-[clamp(4.5rem,17.8vw,15rem)] leading-[.85] tracking-[-.045em] text-acid-lime select-none">SOOSHII</p>
     </div>
   </footer>;
 }

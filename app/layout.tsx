@@ -1,52 +1,22 @@
 import type { Metadata } from "next";
-import {
-  Bricolage_Grotesque,
-  Plus_Jakarta_Sans,
-  Spline_Sans_Mono,
-} from "next/font/google";
+import { Archivo_Black, Inter, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
 import { ShopHydration } from "@/components/layout/ShopHydration";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 
-const bricolageGrotesque = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: ["700", "800"],
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const splineSansMono = Spline_Sans_Mono({
-  variable: "--font-spline-mono",
-  subsets: ["latin"],
-  weight: ["500"],
-  display: "swap",
-});
+const archivo = Archivo_Black({ variable: "--font-archivo", subsets: ["latin"], weight: "400", display: "swap" });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const sourceCode = Source_Code_Pro({ variable: "--font-source-code", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "rug studio. — Handmade Objects for Happy Spaces",
-  description:
-    "Playful, artistic handmade tufted wool rugs designed to make everyday spaces a little more extraordinary.",
+  title: "SOOSHII — Handmade Rugs for Expressive Rooms",
+  description: "Independent handmade wool rugs tufted for expressive rooms and people who refuse boring floors.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${splineSansMono.variable} h-full scroll-smooth antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-warm-cream text-soft-black font-body selection:bg-lavender selection:text-soft-black overflow-x-hidden">
-        <ShopHydration />
-        {children}
-        <CartDrawer />
-      </body>
-    </html>
-  );
+  return <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${inter.variable} ${sourceCode.variable} h-full scroll-smooth antialiased`}>
+    <body className="min-h-full flex flex-col bg-white text-ink-black font-body selection:bg-acid-lime selection:text-ink-black overflow-x-hidden">
+      <ShopHydration />{children}<CartDrawer />
+    </body>
+  </html>;
 }

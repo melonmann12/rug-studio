@@ -26,3 +26,17 @@ export const SAMPLE_PRODUCT_REVIEWS: readonly ProductReview[] = [
     body: "It brightens the bedroom without overwhelming it. I keep finding new little details to love.",
   },
 ];
+
+// Only approved, genuine customer feedback belongs in this collection.
+// The sample above remains available for local visual development.
+export const PUBLISHED_PRODUCT_REVIEWS: Readonly<Record<string, readonly ProductReview[]>> = {};
+
+export function getPublishedReviews(handle: string): readonly ProductReview[] {
+  return PUBLISHED_PRODUCT_REVIEWS[handle] ?? [];
+}
+
+export function getProductReviewStats(product: { handle: string; rating: number; reviewCount: number }) {
+  if (process.env.NODE_ENV !== "production") return { rating: product.rating, count: product.reviewCount };
+  const reviews = getPublishedReviews(product.handle);
+  return { rating: reviews.length ? reviews.reduce((total, review) => total + review.rating, 0) / reviews.length : 0, count: reviews.length };
+}

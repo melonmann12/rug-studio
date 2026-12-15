@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+export default function NotFound() { return <><SiteHeader /><main className="flex-1 bg-neutral-surface bg-studio-grid-light px-page-margin-mobile py-20 md:px-page-margin"><div className="mx-auto max-w-[1360px]"><p className="font-mono text-mono-sm uppercase">SOOSHII / 404</p><h1 className="mt-4 font-headline text-display-xl uppercase">Off the<br />floor.</h1><p className="mt-6 max-w-md text-body-lg">We couldn’t find that page. There’s plenty more to explore in the studio.</p><Link href="/products" className="mt-7 inline-flex min-h-12 items-center rounded-full border border-ink-black bg-acid-lime px-7 text-label-lg uppercase hover:bg-ink-black hover:text-white">Shop all rugs →</Link></div></main><SiteFooter /></>; }
