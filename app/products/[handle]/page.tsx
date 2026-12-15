@@ -20,7 +20,7 @@ export default function ProductDetailPage({
   params: Promise<{ handle: string }>;
 }) {
   return (
-    <div className="min-h-screen flex flex-col bg-warm-cream">
+    <div className="min-h-screen flex flex-col bg-[linear-gradient(to_bottom,#FDF4F4_0%,#FFFFFF_420px,#FFFFFF_100%)]">
       <SiteHeader />
       <Suspense fallback={<ProductDetailSkeleton />}>
         <ProductDetailContent params={params} />
@@ -40,8 +40,8 @@ async function ProductDetailContent({ params }: { params: Promise<{ handle: stri
 
   return (
       <main className="flex-1">
-        <section className="w-full bg-warm-cream pt-5 pb-6 md:pt-7 md:pb-7">
-          <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin">
+        <section className="w-full pt-4 pb-8 md:pt-5 md:pb-10">
+          <div className="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12">
             <div className="mb-2 md:mb-3">
               <Link
                 href="/products"
@@ -64,7 +64,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ handle: stri
 function ProductDetailSkeleton() {
   return (
     <main className="flex-1" aria-label="Loading product">
-      <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin pt-5 pb-6 md:pt-7 md:pb-7">
+      <div className="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 pt-4 pb-8 md:pt-5 md:pb-10">
         <div className="h-4 w-28 bg-light-surface-container mb-2 md:mb-3 animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
           <div className="aspect-square bg-light-surface-container-low animate-pulse" />

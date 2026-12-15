@@ -4,11 +4,12 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { ProductReviews } from "@/components/products/ProductReviews";
 import { getRelatedProducts, type CatalogProduct } from "@/lib/data/catalog";
 import { SAMPLE_PRODUCT_REVIEWS } from "@/lib/data/productReviews";
-import { CustomArrow, HandDrawnUnderline, PinkFlower, ScallopedCardBg, ScallopedEdge, YellowStarburst } from "@/components/ui/Graphics";
+import { CustomArrow, HandDrawnUnderline, PinkFlower, ScallopedCardBg, YellowStarburst } from "@/components/ui/Graphics";
 
 export function ProductEditorialSections({ product }: { product: CatalogProduct }) {
   const related = getRelatedProducts(product);
   return <>
+    {/* Temporarily commented out per product detail minimal editorial refinement.
     <section aria-label={`${product.title} editorial note`} className="w-full bg-brand-blue text-white overflow-hidden">
       <ScallopedEdge position="top" className="w-full h-4 md:h-5 text-warm-cream block pointer-events-none" />
       <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin py-3 sm:py-4 relative text-center">
@@ -18,8 +19,9 @@ export function ProductEditorialSections({ product }: { product: CatalogProduct 
       </div>
       <ScallopedEdge position="bottom" className="relative z-10 -mb-px block h-4 w-full text-warm-cream pointer-events-none md:h-5" />
     </section>
-    <section aria-labelledby="about-piece" className="w-full bg-warm-cream py-9 md:py-10">
-      <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+    */}
+    <section aria-labelledby="about-piece" className="w-full bg-white py-9 md:py-10">
+      <div className="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
         <div className="lg:col-span-6 relative pb-8 sm:pb-10 sm:pr-10 isolate">
           <PinkFlower className="absolute -top-4 right-2 sm:right-8 w-10 h-10 text-bubblegum-pink pointer-events-none z-0" />
           <Image src={product.aboutImageSrc} alt={product.aboutImageAlt} width={640} height={460} loading="eager" className="relative z-10 w-full h-[260px] sm:h-[330px] object-cover rounded-[19%_5%_17%_4%/14%_19%_8%_14%]" />
@@ -42,8 +44,8 @@ export function ProductEditorialSections({ product }: { product: CatalogProduct 
     </section>
     {/* <ProductHighlights product={product} /> */}
     {process.env.NODE_ENV === "development" && <ProductReviews reviews={SAMPLE_PRODUCT_REVIEWS} />}
-    <section aria-labelledby="related-products" className="w-full bg-warm-cream py-9 md:py-10">
-      <div className="max-w-[1120px] mx-auto px-gutter-lg md:px-page-margin"><div className="flex items-end justify-between gap-4 mb-4"><div><p className="font-mono text-mono-sm uppercase mb-2">Keep exploring</p><div className="flex items-center gap-2"><h2 id="related-products" className="font-headline text-display-md uppercase">You might also love.</h2><PinkFlower className="hidden sm:block w-7 h-7 text-bubblegum-pink shrink-0 pointer-events-none" /></div></div><Link href="/products" className="font-body text-label-lg uppercase underline underline-offset-4 shrink-0">View all →</Link></div><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg gap-y-5">{related.map((item) => <ProductCard key={item.id} product={item} collectionLabel={item.collection} available={item.available} showRating={process.env.NODE_ENV === "development"} />)}</div></div>
+    <section aria-labelledby="related-products" className="w-full bg-white py-9 md:py-10">
+      <div className="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12"><div className="flex items-end justify-between gap-4 mb-4"><div><p className="font-mono text-mono-sm uppercase mb-2">Keep exploring</p><div className="flex items-center gap-2"><h2 id="related-products" className="font-headline text-display-md uppercase">You might also love.</h2><PinkFlower className="hidden sm:block w-7 h-7 text-bubblegum-pink shrink-0 pointer-events-none" /></div></div><Link href="/products" className="font-body text-label-lg uppercase underline underline-offset-4 shrink-0">View all →</Link></div><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg gap-y-5">{related.map((item) => <ProductCard key={item.id} product={item} collectionLabel={item.collection} available={item.available} showRating={process.env.NODE_ENV === "development"} />)}</div></div>
     </section>
   </>;
 }
