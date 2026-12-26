@@ -48,7 +48,7 @@ const saleProducts: ProductItem[] = SALE_ITEMS.map((item, index) => {
     aboutImageAlt: "Colorful handmade rugs styled outdoors",
     imageSrc: item.imageSrc,
     imageAlt: item.imageAlt,
-    galleryImages: [{ src: item.imageSrc, alt: item.imageAlt }, { src: "/images/lifestyle-sky-rugs.svg", alt: "Rugs styled outdoors" }],
+    galleryImages: [{ src: item.imageSrc, alt: item.imageAlt }],
     accordions: FRESH_DROPS_PRODUCTS[0].accordions,
   };
 });

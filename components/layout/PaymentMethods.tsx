@@ -23,9 +23,9 @@ export function PaymentMethods({ variant = "footer" }: { variant?: "footer" | "p
 
   return <div className={product ? "pt-1" : "border-b border-white/20 pb-6"}>
     <p className={`uppercase mb-2 ${product ? "font-body text-[11px] font-medium tracking-normal text-light-on-surface-variant" : "text-center font-body text-[11px] font-medium tracking-normal text-dark-on-surface-variant"}`}>
-      {product ? "SECURE CHECKOUT WITH" : "Accepted payment methods"}
+      {STORE_CONFIG.commerce.shopifyConnected ? (product ? "SECURE CHECKOUT WITH" : "Accepted payment methods") : "Payment methods preview"}
     </p>
-    <ul className={`grid w-full grid-cols-6 justify-items-center ${product ? "gap-1" : "mx-auto max-w-[720px] gap-1.5 lg:grid-cols-12 lg:gap-2"}`} aria-label="Accepted payment methods">
+    <ul className={`grid w-full grid-cols-6 justify-items-center ${product ? "gap-1" : "mx-auto max-w-[720px] gap-1.5 lg:grid-cols-12 lg:gap-2"}`} aria-label={STORE_CONFIG.commerce.shopifyConnected ? "Accepted payment methods" : "Payment methods preview"}>
       {logos.map((logo) => <li key={logo.id} className={`aspect-[3/2] w-full overflow-hidden bg-white ${product ? "max-w-10" : "max-w-12"}`}>
         <Image src={logo.src} alt={logo.alt} width={product ? 40 : 48} height={product ? 27 : 32} className="w-full h-full object-contain" />
       </li>)}

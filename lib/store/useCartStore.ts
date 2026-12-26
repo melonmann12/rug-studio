@@ -24,6 +24,20 @@ export const cartSubtotal = (lines: CartLine[]) => lines.reduce((total, line) =>
   const product = CATALOG_PRODUCTS.find((item) => item.id === line.productId);
   return total + (product ? priceCents(product.price) * line.quantity : 0);
 }, 0);
+function restoreLines(value: unknown): CartLine[] {
+  if (!Array.isArray(value)) return [];
+  const restored = new Map<string, CartLine>();
+  for (const item of value) {
+    if (!item || typeof item !== "object") continue;
+    const line = item as Partial<CartLine>;
+    const product = CATALOG_PRODUCTS.find((entry) => entry.id === line.productId);
+    if (!product?.available || !["Small", "Medium", "Large"].includes(line.size ?? "") || !Number.isInteger(line.quantity) || (line.quantity ?? 0) < 1) continue;
+    const id = `${product.id}:${line.size!.toLowerCase()}`;
+    const existing = restored.get(id);
+    restored.set(id, { id, productId: product.id, variantId: id, size: line.size!, quantity: Math.min(MAX_QUANTITY, (existing?.quantity ?? 0) + line.quantity!) });
+  }
+  return [...restored.values()];
+}
 export const useCartStore = create<ShopState>()(persist((set, get) => ({
   lines: [], drawerOpen: false,
   addProduct: (productId, size, quantity = 1) => {
@@ -47,12 +61,13 @@ export const useCartStore = create<ShopState>()(persist((set, get) => ({
   closeDrawer: () => set({ drawerOpen: false }),
 }), {
   name: "rug-studio-shop",
-  version: 2,
+  version: 3,
   storage: createJSONStorage(() => localStorage),
   skipHydration: true,
   migrate: (persisted) => {
     const previous = persisted as { lines?: unknown } | null;
-    return { lines: Array.isArray(previous?.lines) ? previous.lines : [] };
+    return { lines: restoreLines(previous?.lines) };
   },
+  merge: (persisted, current) => ({ ...current, lines: restoreLines((persisted as { lines?: unknown } | null)?.lines) }),
   partialize: (state) => ({ lines: state.lines }),
 }));

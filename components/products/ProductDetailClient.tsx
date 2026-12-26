@@ -43,9 +43,9 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
   }
 
   return (
-    <div className='font-body grid grid-cols-1 lg:grid-cols-[80px_minmax(0,1fr)_272px] xl:grid-cols-[88px_minmax(0,1fr)_288px] gap-3 lg:gap-6 xl:gap-7 items-start'>
+    <div className={`font-body grid grid-cols-1 gap-3 items-start lg:gap-6 xl:gap-7 ${product.galleryImages.length > 1 ? "lg:grid-cols-[80px_minmax(0,1fr)_272px] xl:grid-cols-[88px_minmax(0,1fr)_288px]" : "lg:grid-cols-[minmax(0,1fr)_272px] xl:grid-cols-[minmax(0,1fr)_288px]"}`}>
       {/* Left Column: Vertical Thumbnail Gallery */}
-      <div className="order-2 lg:order-1 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible">
+      <div className={`order-2 lg:order-1 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible ${product.galleryImages.length < 2 ? "hidden" : ""}`}>
         {product.galleryImages.map((image, index) => {
           const isActive = index === selectedImageIndex;
           return (

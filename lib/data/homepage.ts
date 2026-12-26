@@ -75,15 +75,7 @@ export const FRESH_DROPS_PRODUCTS: ProductItem[] = [
     galleryImages: [
       {
         src: "/images/daisy-days.svg",
-        alt: "DAISY DAYS front studio view",
-      },
-      {
-        src: "/images/lifestyle-sky-rugs.svg",
-        alt: "DAISY DAYS styled outdoors",
-      },
-      {
-        src: "/images/color-play.svg",
-        alt: "DAISY DAYS wool texture detail",
+        alt: "DAISY DAYS rug artwork",
       },
     ],
     accordions: DEFAULT_ACCORDIONS,
@@ -108,15 +100,7 @@ export const FRESH_DROPS_PRODUCTS: ProductItem[] = [
     galleryImages: [
       {
         src: "/images/wild-thing.svg",
-        alt: "WILD THING front studio view",
-      },
-      {
-        src: "/images/lifestyle-sky-rugs.svg",
-        alt: "WILD THING styled outdoors",
-      },
-      {
-        src: "/images/hero-cloud-rug.svg",
-        alt: "WILD THING wool pile detail",
+        alt: "WILD THING rug artwork",
       },
     ],
     accordions: DEFAULT_ACCORDIONS,
@@ -141,15 +125,7 @@ export const FRESH_DROPS_PRODUCTS: ProductItem[] = [
     galleryImages: [
       {
         src: "/images/color-play.svg",
-        alt: "COLOR PLAY front studio view",
-      },
-      {
-        src: "/images/lifestyle-sky-rugs.svg",
-        alt: "COLOR PLAY styled outdoors",
-      },
-      {
-        src: "/images/daisy-days.svg",
-        alt: "COLOR PLAY companion palette",
+        alt: "COLOR PLAY rug artwork",
       },
     ],
     accordions: DEFAULT_ACCORDIONS,
@@ -174,15 +150,7 @@ export const FRESH_DROPS_PRODUCTS: ProductItem[] = [
     galleryImages: [
       {
         src: "/images/cozy-cat.svg",
-        alt: "COZY CAT front studio view",
-      },
-      {
-        src: "/images/lifestyle-sky-rugs.svg",
-        alt: "COZY CAT styled outdoors",
-      },
-      {
-        src: "/images/custom-sun-rug.svg",
-        alt: "COZY CAT wool detail",
+        alt: "COZY CAT rug artwork",
       },
     ],
     accordions: DEFAULT_ACCORDIONS,
