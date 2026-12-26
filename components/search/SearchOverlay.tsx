@@ -6,7 +6,10 @@ import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { searchProducts } from "@/lib/data/search";
 import { COLLECTIONS } from "@/lib/data/collections";
-export function SearchOverlay({ open, close }: { open: boolean; close: () => void }) {
+import { isShopifyMode } from "@/lib/commerce/mode";
+import { LiveSearchOverlay } from "./LiveSearchOverlay";
+export function SearchOverlay({ open, close }: { open: boolean; close: () => void }) { return isShopifyMode ? <LiveSearchOverlay open={open} close={close} /> : <MockSearchOverlay open={open} close={close} />; }
+function MockSearchOverlay({ open, close }: { open: boolean; close: () => void }) {
   const [query, setQuery] = useState("");
   const [deferred, setDeferred] = useState("");
   const input = useRef<HTMLInputElement>(null);

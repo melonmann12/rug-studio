@@ -3,6 +3,7 @@ import { Archivo_Black, Inter, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
 import { ShopHydration } from "@/components/layout/ShopHydration";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { isShopifyMode } from "@/lib/commerce/mode";
 
 const archivo = Archivo_Black({ variable: "--font-archivo", subsets: ["latin"], weight: "400", display: "swap" });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${inter.variable} ${sourceCode.variable} h-full scroll-smooth antialiased`}>
     <body className="min-h-full flex flex-col bg-white text-ink-black font-body selection:bg-acid-lime selection:text-ink-black overflow-x-hidden">
-      <ShopHydration />{children}<CartDrawer />
+      {!isShopifyMode && <ShopHydration />}{children}{!isShopifyMode && <CartDrawer />}
     </body>
   </html>;
 }

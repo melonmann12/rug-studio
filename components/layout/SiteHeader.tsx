@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { PRIMARY_NAV_LINKS } from "@/lib/data/homepage";
 import { useCartStore, cartCount } from "@/lib/store/useCartStore";
 import { SearchOverlay } from "@/components/search/SearchOverlay";
+import { isShopifyMode } from "@/lib/commerce/mode";
 
 export function SiteHeader({ integrated = false }: { integrated?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -22,7 +23,7 @@ export function SiteHeader({ integrated = false }: { integrated?: boolean }) {
       </nav>
       <div className="flex shrink-0 items-center gap-3 md:gap-4">
         <button type="button" onClick={() => setSearchOpen(true)} className={`hidden text-label-sm uppercase sm:block ${integrated ? "hover:text-acid-lime" : "hover:text-ink-black"}`}>Search</button>
-        <button type="button" onClick={openDrawer} aria-label={`Shopping bag with ${bagCount} items`} className={`rounded-full px-4 py-2 text-label-sm uppercase tabular-nums transition-colors ${integrated ? "bg-white text-ink-black hover:bg-acid-lime" : "bg-electric-blue text-white hover:bg-ink-black"}`}>Bag ({bagCount})</button>
+        <button type="button" onClick={isShopifyMode ? undefined : openDrawer} disabled={isShopifyMode} aria-label={isShopifyMode ? "Shopping bag available after cart integration" : `Shopping bag with ${bagCount} items`} className={`rounded-full px-4 py-2 text-label-sm uppercase tabular-nums transition-colors ${integrated ? "bg-white text-ink-black hover:bg-acid-lime" : "bg-electric-blue text-white hover:bg-ink-black"} ${isShopifyMode ? "cursor-not-allowed opacity-60" : ""}`}>Bag ({isShopifyMode ? 0 : bagCount})</button>
         <button type="button" onClick={() => setMobileMenuOpen(open => !open)} aria-expanded={mobileMenuOpen} aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"} className="flex h-10 w-10 items-center justify-center lg:hidden">{mobileMenuOpen ? <X size={23} /> : <Menu size={23} />}</button>
       </div>
     </div>

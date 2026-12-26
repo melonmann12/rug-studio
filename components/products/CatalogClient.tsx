@@ -8,6 +8,8 @@ import { CATALOG_PRODUCTS, type CatalogProduct, type Collection } from "@/lib/da
 import { ProductCard } from "@/components/products/ProductCard";
 import { getProductReviewStats } from "@/lib/data/productReviews";
 import { useCartStore } from "@/lib/store/useCartStore";
+import type { CommerceCollection, CommerceProduct } from "@/lib/commerce/types";
+import { LiveCatalogClient } from "./LiveCatalogClient";
 
 const categories = ["All Rugs", "Floral", "Animals", "Abstract", "Bestsellers", "New Arrivals"] as const;
 const filters = {
@@ -23,7 +25,12 @@ const pageSize = 8;
 
 function priceOf(product: CatalogProduct) { return Number(product.price.replace(/[^\d.]/g, "")); }
 
-export function CatalogClient({ fixedCollection }: { fixedCollection?: Collection }) {
+export function CatalogClient({ fixedCollection, liveProducts, liveCollections, fixedCollectionHandle }: { fixedCollection?: Collection; liveProducts?: CommerceProduct[]; liveCollections?: CommerceCollection[]; fixedCollectionHandle?: string }) {
+  if (liveProducts) return <LiveCatalogClient products={liveProducts} collections={liveCollections ?? []} fixedCollectionHandle={fixedCollectionHandle} />;
+  return <MockCatalogClient fixedCollection={fixedCollection} />;
+}
+
+function MockCatalogClient({ fixedCollection }: { fixedCollection?: Collection }) {
   const router = useRouter();
   const pathname = usePathname();
   const search = useSearchParams();

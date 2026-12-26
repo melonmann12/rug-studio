@@ -1,0 +1,9 @@
+# Storefront GraphQL diagnostics
+
+Run `npm run shopify:diagnose` in an environment that can reach the store. It compares the small connection-check query with the actual product list, collection list, product detail, and isolated inventory-permission query. It prints operation names and sanitized GraphQL messages, paths, and codes; it never prints credentials. In development, the server client logs the same sanitized error details before throwing. Production responses remain generic.
+
+The original Phase 2 product listing requested 50 products with 250 linked collections, 250 media entries, and 250 variants per product. It also selected `ProductVariant.quantityAvailable`. The connection check only selected titles and handles, so it did not exercise those nested fields or the inventory permission. The catalog now uses a small product list followed by paginated product details. This retains product images, variants, prices, and collections without an oversized nested listing query.
+
+Shopify's Storefront API 2026-10 requires `unauthenticated_read_product_listings` for products and collections. `quantityAvailable` additionally requires `unauthenticated_read_product_inventory`. The latter is optional for Phase 2: Shopify `availableForSale` still gives real product and variant availability. To fetch exact quantities, enable the inventory permission in the Headless storefront's Storefront API permissions and set `SHOPIFY_READ_INVENTORY_QUANTITY=true`. If the flag is enabled without that permission, the client logs the sanitized GraphQL error in development and retains the product with unknown numeric inventory. Unrelated GraphQL failures still throw.
+
+The read-only `shopify:diagnose` command is the authoritative way to confirm whether the original failure was a missing scope or query size on this specific store. A failed GraphQL request throws and cannot be returned as a valid cached catalog result.

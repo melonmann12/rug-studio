@@ -6,7 +6,10 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { searchProducts } from "@/lib/data/search";
 import { priceCents } from "@/lib/store/useCartStore";
 import { getProductReviewStats } from "@/lib/data/productReviews";
-export function SearchResults() {
+import type { CommerceProduct } from "@/lib/commerce/types";
+import { LiveSearchResults } from "./LiveSearchResults";
+export function SearchResults({ liveProducts }: { liveProducts?: CommerceProduct[] }) { return liveProducts ? <LiveSearchResults products={liveProducts} /> : <MockSearchResults />; }
+function MockSearchResults() {
   const params = useSearchParams(); const router = useRouter();
   const query = params.get("q") || "";
   const [draft, setDraft] = useState({ query, value: query });

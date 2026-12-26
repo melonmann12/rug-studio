@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "shopify:check": "node scripts/check-shopify.mjs",
+    "shopify:diagnose": "node --experimental-strip-types scripts/diagnose-shopify.mjs",
+    "test:commerce": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
