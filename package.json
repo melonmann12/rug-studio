@@ -9,7 +9,9 @@
     "lint": "eslint",
     "shopify:check": "node scripts/check-shopify.mjs",
     "shopify:diagnose": "node --experimental-strip-types scripts/diagnose-shopify.mjs",
-    "test:commerce": "node --experimental-strip-types --test tests/*.test.mjs"
+    "test:commerce": "node --experimental-strip-types --test tests/*.test.mjs",
+    "shopify:cart-check": "node --experimental-strip-types scripts/check-shopify-cart.mjs",
+    "shopify:markets-verify": "node --experimental-strip-types scripts/verify-shopify-markets.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -22,7 +24,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

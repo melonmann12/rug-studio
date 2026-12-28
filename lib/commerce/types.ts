@@ -48,7 +48,7 @@ export interface Page<T> {
 }
 
 export interface CommerceAdapter {
-  listProducts(options?: { first?: number; after?: string; buyerIp?: string; readInventoryQuantity?: boolean }): Promise<Page<CommerceProduct>>;
-  getProduct(handle: string, options?: { buyerIp?: string; readInventoryQuantity?: boolean }): Promise<CommerceProduct | null>;
-  listCollections(options?: { first?: number; after?: string; buyerIp?: string }): Promise<Page<CommerceCollection>>;
+  listProducts(options?: { first?: number; after?: string; buyerIp?: string; country?: string; readInventoryQuantity?: boolean }): Promise<Page<CommerceProduct>>;
+  getProduct(handle: string, options?: { buyerIp?: string; country?: string; readInventoryQuantity?: boolean }): Promise<CommerceProduct | null>;
+  listCollections(options?: { first?: number; after?: string; buyerIp?: string; country?: string }): Promise<Page<CommerceCollection>>;
 }

@@ -17,7 +17,7 @@ const LOGOS = [
 ] as const;
 
 export function PaymentMethods({ variant = "footer" }: { variant?: "footer" | "product" }) {
-  const logos = LOGOS.filter((logo) => STORE_CONFIG.paymentMethods.enabled.includes(logo.id));
+  const logos = LOGOS.filter((logo) => STORE_CONFIG.paymentMethods.enabled.includes(logo.id) && (logo.id !== "shop-pay" || STORE_CONFIG.paymentMethods.shopPayInstallmentsConfirmed));
   if (!logos.length) return null;
   const product = variant === "product";
 

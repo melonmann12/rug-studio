@@ -10,7 +10,7 @@ export const STORE_CONFIG = {
     confirmedForStore: true,
   },
   shopProfileUrl: null as string | null,
-  supportEmail: null as string | null,
+  supportEmail: "hello@sooshii.com" as string | null,
   socialLinks: [] as { label: string; href: string }[],
   paymentMethods: {
     enabled: ["visa", "mastercard", "american-express", "discover", "diners", "elo", "jcb", "unionpay", "apple-pay", "google-pay", "shop-pay", "paypal"] as string[],
@@ -18,8 +18,8 @@ export const STORE_CONFIG = {
   },
   commerce: {
     shopifyConnected: false,
-    trackingProvider: null as string | null,
-    newsletterProvider: null as string | null,
+    trackingProvider: "17TRACK" as string | null,
+    newsletterProvider: "Shopify" as string | null,
   },
   policy: {
     approved: false,

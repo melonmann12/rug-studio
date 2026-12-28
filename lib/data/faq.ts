@@ -4,8 +4,8 @@ export const FAQ_GROUPS = [
     { q: "How do I choose a size?", a: "Check each product page for available size options. Exact measurements and variant pricing will be confirmed with the live catalog." },
   ] },
   { id: "orders", title: "Orders", questions: [
-    { q: "Can I place an order now?", a: "Checkout is not connected yet. The bag is a frontend preview and no payment can be made here." },
-    { q: "Can I use a promotional code?", a: "Promotional codes may be available through a future Shopify hosted checkout. No code is currently accepted here." },
+    { q: "Can I place an order now?", a: "In Shopify mode, your bag opens Shopify checkout when you proceed. In development mock mode, the bag is a preview and does not accept payment." },
+    { q: "Can I use a promotional code?", a: "If the store supports a promotional code, enter it during Shopify checkout. This bag does not have a code field." },
   ] },
   { id: "shipping", title: "Shipping", questions: [
     { q: "What does shipping cost?", a: "Shipping rates and destinations are not confirmed. The draft Shipping Policy explains what will be published before launch." },

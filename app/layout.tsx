@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo_Black, Inter, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
+import { ShopifyCartHydration } from "@/components/layout/ShopifyCartHydration";
 import { ShopHydration } from "@/components/layout/ShopHydration";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { isShopifyMode } from "@/lib/commerce/mode";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${inter.variable} ${sourceCode.variable} h-full scroll-smooth antialiased`}>
     <body className="min-h-full flex flex-col bg-white text-ink-black font-body selection:bg-acid-lime selection:text-ink-black overflow-x-hidden">
-      {!isShopifyMode && <ShopHydration />}{children}{!isShopifyMode && <CartDrawer />}
+      {isShopifyMode ? <ShopifyCartHydration /> : <ShopHydration />}{children}<CartDrawer />
     </body>
   </html>;
 }

@@ -3,13 +3,11 @@ import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductReviews } from "@/components/products/ProductReviews";
-import { SAMPLE_PRODUCT_REVIEWS, getPublishedReviews } from "@/lib/data/productReviews";
 import { getRelatedProducts, type CatalogProduct } from "@/lib/data/catalog";
 import { STORE_CONFIG } from "@/lib/config/store";
 
 export function ProductEditorialSections({ product }: { product: CatalogProduct }) {
   const related = getRelatedProducts(product);
-  const reviews = process.env.NODE_ENV === "production" ? getPublishedReviews(product.handle) : SAMPLE_PRODUCT_REVIEWS;
   return <>
     {/* Campaign note and highlights remain disabled for the minimal product detail. */}
     {/* Temporarily hidden About This Piece section. Restore the full section below when needed.
@@ -33,7 +31,7 @@ export function ProductEditorialSections({ product }: { product: CatalogProduct 
         </div>
       </div>
     </section>
-    {reviews.length ? <ProductReviews reviews={reviews} /> : <section id="product-reviews" className="border-t border-light-outline-variant bg-neutral-surface py-10"><div className="mx-auto max-w-[1180px] px-6 sm:px-10 lg:px-12"><h2 className="font-headline text-display-md uppercase">Customer reviews.</h2><p className="mt-3 font-body text-body-md text-light-on-surface-variant">No reviews yet.</p></div></section>}
+    <ProductReviews productId={null} />
     <section aria-labelledby="related-products" className="w-full bg-white py-12 md:py-20 border-t border-light-outline-variant"><div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-12"><div className="flex items-end justify-between gap-4 mb-6"><div><p className="font-mono text-mono-sm uppercase mb-2">Keep exploring</p><h2 id="related-products" className="font-headline text-display-md uppercase">You might also love.</h2></div><Link href="/products" className="font-body text-label-lg uppercase underline underline-offset-4 shrink-0">View all →</Link></div><div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">{related.map(item => <ProductCard key={item.id} product={item} collectionLabel={item.collection} available={item.available} />)}</div></div></section>
   </>;
 }

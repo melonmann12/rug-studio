@@ -16,7 +16,7 @@ const PAGE_INFO = `pageInfo { hasNextPage endCursor }`;
 
 /** Keep catalog pages lightweight; detailed connections are fetched per product. */
 export const PRODUCTS_QUERY = `
-  query StorefrontProducts($first: Int!, $after: String) {
+  query StorefrontProducts($first: Int!, $after: String, $country: CountryCode!) @inContext(country: $country) {
     products(first: $first, after: $after, sortKey: CREATED_AT, reverse: true) {
       nodes { id handle }
       ${PAGE_INFO}
@@ -25,7 +25,7 @@ export const PRODUCTS_QUERY = `
 `;
 
 export const PRODUCT_BY_HANDLE_QUERY = `
-  query StorefrontProductByHandle($handle: String!) {
+  query StorefrontProductByHandle($handle: String!, $country: CountryCode!) @inContext(country: $country) {
     product(handle: $handle) {
       id handle title description availableForSale
       collections(first: 20) { nodes { ${COLLECTION_FIELDS} } ${PAGE_INFO} }
@@ -36,7 +36,7 @@ export const PRODUCT_BY_HANDLE_QUERY = `
 `;
 
 export const PRODUCT_CONNECTIONS_QUERY = `
-  query StorefrontProductConnections($id: ID!, $collectionAfter: String, $mediaAfter: String, $variantAfter: String, $moreCollections: Boolean!, $moreMedia: Boolean!, $moreVariants: Boolean!) {
+  query StorefrontProductConnections($id: ID!, $country: CountryCode!, $collectionAfter: String, $mediaAfter: String, $variantAfter: String, $moreCollections: Boolean!, $moreMedia: Boolean!, $moreVariants: Boolean!) @inContext(country: $country) {
     product(id: $id) {
       collections(first: 20, after: $collectionAfter) @include(if: $moreCollections) { nodes { ${COLLECTION_FIELDS} } ${PAGE_INFO} }
       media(first: 20, after: $mediaAfter) @include(if: $moreMedia) { nodes { ${MEDIA_FIELDS} } ${PAGE_INFO} }
@@ -47,7 +47,7 @@ export const PRODUCT_CONNECTIONS_QUERY = `
 
 /** Requires unauthenticated_read_product_inventory on the Headless storefront token. */
 export const PRODUCT_INVENTORY_QUERY = `
-  query StorefrontProductInventory($id: ID!, $after: String) {
+  query StorefrontProductInventory($id: ID!, $after: String, $country: CountryCode!) @inContext(country: $country) {
     product(id: $id) {
       variants(first: 100, after: $after) {
         nodes { id quantityAvailable }
@@ -58,7 +58,7 @@ export const PRODUCT_INVENTORY_QUERY = `
 `;
 
 export const COLLECTIONS_QUERY = `
-  query StorefrontCollections($first: Int!, $after: String) {
+  query StorefrontCollections($first: Int!, $after: String, $country: CountryCode!) @inContext(country: $country) {
     collections(first: $first, after: $after) {
       nodes { id handle title description image { url width height } }
       ${PAGE_INFO}

@@ -9,6 +9,7 @@ import { ProductDetailClient } from "@/components/products/ProductDetailClient";
 import { ProductEditorialSections } from "@/components/products/ProductEditorialSections";
 import { LiveProductDetailClient } from "@/components/products/LiveProductDetailClient";
 import { ProductCard } from "@/components/products/ProductCard";
+import { ProductReviews } from "@/components/products/ProductReviews";
 import { getLiveProduct, getLiveProducts } from "@/lib/commerce/catalog";
 import { isShopifyMode } from "@/lib/commerce/mode";
 import { connection } from "next/server";
@@ -57,7 +58,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ handle: stri
           </div>
         </section>
 
-        {isShopifyMode && "variants" in product ? <LiveRelatedProducts handle={product.handle} collectionIds={product.collections.map((item) => item.id)} /> : !("variants" in product) ? <ProductEditorialSections product={product} /> : null}
+        {isShopifyMode && "variants" in product ? <><ProductReviews productId={product.id} /><LiveRelatedProducts handle={product.handle} collectionIds={product.collections.map((item) => item.id)} /></> : !("variants" in product) ? <ProductEditorialSections product={product} /> : null}
       </main>
   );
 }

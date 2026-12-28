@@ -3,6 +3,7 @@ import type { CommerceAdapter, CommerceCollection, CommerceProduct, CommerceVari
 import { ShopifyStorefrontError, storefrontQuery } from "./client";
 import { COLLECTIONS_QUERY, PRODUCT_BY_HANDLE_QUERY, PRODUCT_CONNECTIONS_QUERY, PRODUCT_INVENTORY_QUERY, PRODUCTS_QUERY } from "./queries";
 import { inventoryQuantityEnabled, mergeVariantInventory, readOptionalInventory } from "./inventory-policy";
+import { defaultCountry } from "./market";
 
 type ImageNode = { url: string; width: number | null; height: number | null };
 type VariantNode = Omit<CommerceVariant, "image" | "quantityAvailable"> & { image: ImageNode | null };
@@ -34,7 +35,7 @@ function pageSize(first = 50) {
   return first;
 }
 
-async function completeConnections(node: ProductNode, buyerIp?: string): Promise<ProductConnections> {
+async function completeConnections(node: ProductNode, buyerIp?: string, country = defaultCountry()): Promise<ProductConnections> {
   const collections = [...node.collections.nodes];
   const media = [...node.media.nodes];
   const variants = [...node.variants.nodes];
@@ -51,7 +52,7 @@ async function completeConnections(node: ProductNode, buyerIp?: string): Promise
     const moreVariants = Boolean(variantAfter);
     const data = await storefrontQuery<{ product: Partial<ProductConnections> | null }>(
       PRODUCT_CONNECTIONS_QUERY,
-      { id: node.id, collectionAfter, mediaAfter, variantAfter, moreCollections, moreMedia, moreVariants },
+      { id: node.id, country, collectionAfter, mediaAfter, variantAfter, moreCollections, moreMedia, moreVariants },
       { buyerIp },
     );
     if (!data.product) throw new ShopifyStorefrontError("Product disappeared while paging its data.", "response");
@@ -81,14 +82,14 @@ async function completeConnections(node: ProductNode, buyerIp?: string): Promise
   return { collections: { nodes: collections, pageInfo: done }, media: { nodes: media, pageInfo: done }, variants: { nodes: variants, pageInfo: done } };
 }
 
-async function inventoryByVariant(id: string, buyerIp?: string): Promise<Map<string, number | null>> {
+async function inventoryByVariant(id: string, buyerIp?: string, country = defaultCountry()): Promise<Map<string, number | null>> {
   const quantities = new Map<string, number | null>();
   let after: string | null = null;
   const seen = new Set<string>();
   do {
     const data: InventoryResponse = await storefrontQuery<InventoryResponse>(
       PRODUCT_INVENTORY_QUERY,
-      { id, after },
+      { id, after, country },
       { buyerIp },
     );
     if (!data.product) throw new ShopifyStorefrontError("Product disappeared while paging inventory.", "response");
@@ -100,12 +101,12 @@ async function inventoryByVariant(id: string, buyerIp?: string): Promise<Map<str
   return quantities;
 }
 
-async function loadProduct(handle: string, buyerIp?: string, readInventoryQuantity = inventoryQuantityEnabled(process.env.SHOPIFY_READ_INVENTORY_QUANTITY)): Promise<CommerceProduct | null> {
-  const data = await storefrontQuery<{ product: ProductNode | null }>(PRODUCT_BY_HANDLE_QUERY, { handle }, { buyerIp });
+async function loadProduct(handle: string, buyerIp?: string, readInventoryQuantity = inventoryQuantityEnabled(process.env.SHOPIFY_READ_INVENTORY_QUANTITY), country = defaultCountry()): Promise<CommerceProduct | null> {
+  const data = await storefrontQuery<{ product: ProductNode | null }>(PRODUCT_BY_HANDLE_QUERY, { handle, country }, { buyerIp });
   if (!data.product) return null;
   const node = data.product;
-  const connections = await completeConnections(node, buyerIp);
-  const inventory = await readOptionalInventory(readInventoryQuantity, () => inventoryByVariant(node.id, buyerIp));
+  const connections = await completeConnections(node, buyerIp, country);
+  const inventory = await readOptionalInventory(readInventoryQuantity, () => inventoryByVariant(node.id, buyerIp, country));
   if (inventory.status === "permission-denied" && process.env.NODE_ENV === "development") {
     console.warn("Shopify numeric inventory is unavailable: grant unauthenticated_read_product_inventory or leave SHOPIFY_READ_INVENTORY_QUANTITY=false. Availability still uses availableForSale.");
   }
@@ -133,13 +134,13 @@ export const shopifyCommerceAdapter: CommerceAdapter = {
   async listProducts(options = {}) {
     const data = await storefrontQuery<{ products: Connection<{ id: string; handle: string }> }>(
       PRODUCTS_QUERY,
-      { first: pageSize(options.first), after: options.after ?? null },
+      { first: pageSize(options.first), after: options.after ?? null, country: options.country ?? defaultCountry() },
       { buyerIp: options.buyerIp },
     );
     const items: CommerceProduct[] = [];
     for (let index = 0; index < data.products.nodes.length; index += 5) {
       const batch = await Promise.all(data.products.nodes.slice(index, index + 5).map(async ({ handle }) => {
-        const product = await loadProduct(handle, options.buyerIp, options.readInventoryQuantity ?? inventoryQuantityEnabled(process.env.SHOPIFY_READ_INVENTORY_QUANTITY));
+        const product = await loadProduct(handle, options.buyerIp, options.readInventoryQuantity ?? inventoryQuantityEnabled(process.env.SHOPIFY_READ_INVENTORY_QUANTITY), options.country);
         if (!product) throw new ShopifyStorefrontError("Product disappeared during catalog fetch.", "response");
         return product;
       }));
@@ -147,11 +148,11 @@ export const shopifyCommerceAdapter: CommerceAdapter = {
     }
     return { items, nextCursor: nextCursor(data.products) };
   },
-  getProduct(handle, options = {}) { return loadProduct(handle, options.buyerIp, options.readInventoryQuantity ?? inventoryQuantityEnabled(process.env.SHOPIFY_READ_INVENTORY_QUANTITY)); },
+  getProduct(handle, options = {}) { return loadProduct(handle, options.buyerIp, options.readInventoryQuantity ?? inventoryQuantityEnabled(process.env.SHOPIFY_READ_INVENTORY_QUANTITY), options.country); },
   async listCollections(options = {}) {
     const data = await storefrontQuery<{ collections: Connection<CommerceCollection> }>(
       COLLECTIONS_QUERY,
-      { first: pageSize(options.first), after: options.after ?? null },
+      { first: pageSize(options.first), after: options.after ?? null, country: options.country ?? defaultCountry() },
       { buyerIp: options.buyerIp },
     );
     return page(data.collections);

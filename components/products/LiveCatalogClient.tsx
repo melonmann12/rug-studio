@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, SlidersHorizontal, X } from "lucide-react";
 import type { CommerceCollection, CommerceProduct } from "@/lib/commerce/types";
 import { displayImage, preferredVariant } from "@/lib/commerce/presentation";
+import { useShopifyCartStore } from "@/lib/store/useShopifyCartStore";
 import { ProductCard } from "./ProductCard";
 
 const PAGE_SIZE = 8;
@@ -21,6 +22,14 @@ export function LiveCatalogClient({ products: allProducts, collections, fixedCol
   const pathname = usePathname();
   const search = useSearchParams();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const openBag = useShopifyCartStore((state) => state.openDrawer);
+  useEffect(() => {
+    if (search.get("bag") !== "1") return;
+    openBag();
+    const params = new URLSearchParams(search.toString());
+    params.delete("bag");
+    router.replace(`${pathname}${params.size ? `?${params}` : ""}`, { scroll: false });
+  }, [openBag, pathname, router, search]);
   const collection = fixedCollectionHandle ?? search.get("collection") ?? "";
   const sort = search.get("sort") ?? "featured";
   const page = Math.max(1, Number(search.get("page")) || 1);

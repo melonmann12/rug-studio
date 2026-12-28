@@ -5,8 +5,8 @@ import { legalOperatorDisclosure } from "@/lib/config/store";
 
 const points = [
   { title: "Clear product information", body: "The live catalog will explain each rug's available sizes, materials, and care details before checkout. Current product information is development content and needs final verification." },
-  { title: "Secure Shopify checkout", body: "A Shopify-hosted checkout is planned. It is not connected yet, and this storefront cannot currently accept payment." },
-  { title: "Tracked shipping", body: "When tracking is available after a future order dispatch, the tracking number can help you follow the shipment. The provider and notification process are still being arranged.", href: "/track-order", link: "Track order" },
+  { title: "Secure Shopify checkout", body: "In live mode, your bag proceeds to Shopify-hosted checkout. Payment options are shown by Shopify at checkout." },
+  { title: "Tracked shipping", body: "Use the tracking number from your shipping confirmation email on our Track Order page to see available carrier updates through 17TRACK.", href: "/track-order", link: "Track order" },
   { title: "Order and delivery support", body: "For a damaged, incorrect, or delayed delivery, the live support process will explain how to get help. Shipping, return, and remedy details need owner approval before launch.", href: "/shipping-policy", link: "Shipping policy" },
   { title: "Handmade character", body: "Handmade rugs can show small differences in shape, color, pattern alignment, dimensions, and texture. Product-specific descriptions should be used to understand the piece you choose." },
 ];
@@ -21,7 +21,7 @@ export default function ConfidencePage() {
         <section className="border-t border-ink-black pt-4"><h2 className="font-headline text-headline-lg uppercase">Registered US business</h2><p className="font-body text-body-lg mt-3">{legalOperatorDisclosure() ?? "The legal operator for SOOSHII will be disclosed after owner confirmation."}</p></section>
       </div>
       <div className="mt-section-md border-t border-ink-black pt-5 flex flex-wrap items-center justify-between gap-4"><div><h2 className="font-headline text-headline-lg uppercase">Need help?</h2><p className="font-body text-body-md mt-2">Questions about a rug or future order? We are here to point you in the right direction.</p></div><Link href="/contact" className="bg-electric-blue text-white px-5 py-3 font-body text-label-lg uppercase">Contact us</Link></div>
-      <p className="font-mono text-mono-sm mt-5">Development preview: support forms and checkout are not connected.</p>
+      <p className="font-mono text-mono-sm mt-5">For support, email hello@sooshii.com. Checkout availability depends on store mode.</p>
     </section>
   </main><SiteFooter /></>;
 }

@@ -33,6 +33,7 @@ function makeAdapter(flag, inventoryResponse) {
     if (name === "./client") return { ShopifyStorefrontError, storefrontQuery };
     if (name === "./queries") return queries;
     if (name === "./inventory-policy") return inventoryPolicy;
+    if (name === "./market") return { defaultCountry: () => "US" };
     throw new Error(`Unexpected import: ${name}`);
   };
   new Function("require", "module", "exports", "process", compiled)(requireModule, sandboxModule, sandboxModule.exports, { env: { SHOPIFY_READ_INVENTORY_QUANTITY: flag, NODE_ENV: "test" } });

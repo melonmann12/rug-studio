@@ -1,0 +1,66 @@
+"use client";
+import { create } from "zustand";
+import type { PublicCart } from "@/lib/commerce/shopify/cart";
+
+type CartState = {
+  cart: PublicCart | null; drawerOpen: boolean; loading: boolean; pending: boolean; error: string | null;
+  refresh: () => Promise<void>; add: (variantId: string) => Promise<boolean>;
+  update: (lineId: string, quantity: number) => Promise<boolean>; remove: (lineId: string) => Promise<boolean>;
+  checkout: () => Promise<void>; openDrawer: () => void; closeDrawer: () => void; clearError: () => void;
+};
+let queue: Promise<unknown> = Promise.resolve();
+const active = new Set<string>();
+function serial<T>(job: () => Promise<T>): Promise<T> {
+  const run = async () => {
+    if (typeof navigator !== "undefined" && navigator.locks) return navigator.locks.request("sooshii-shopify-cart", job);
+    return job();
+  };
+  const next = queue.catch(() => undefined).then(run);
+  queue = next;
+  return next;
+}
+async function requestCart(method: "GET" | "POST", body?: object) {
+  const response = await fetch("/api/cart", { method, credentials: "same-origin", cache: "no-store", headers: body ? { "Content-Type": "application/json" } : undefined, body: body ? JSON.stringify(body) : undefined });
+  const data = await response.json() as { cart?: PublicCart; checkoutUrl?: string; error?: string };
+  if (!response.ok) throw new Error(data.error || "Your bag could not be updated.");
+  return data;
+}
+export const useShopifyCartStore = create<CartState>((set, get) => ({
+  cart: null, drawerOpen: false, loading: true, pending: false, error: null,
+  openDrawer: () => set({ drawerOpen: true }), closeDrawer: () => set({ drawerOpen: false }), clearError: () => set({ error: null }),
+  refresh: async () => serial(async () => {
+    set({ loading: true });
+    try { const data = await requestCart("GET"); set({ cart: data.cart ?? null, error: data.cart?.warnings.join(" ") || null }); }
+    catch (error) { set({ error: error instanceof Error ? error.message : "Your bag could not be loaded." }); }
+    finally { set({ loading: false }); }
+  }),
+  add: async (variantId) => mutate(`add:${variantId}`, { action: "add", variantId, quantity: 1 }, set, true),
+  update: async (lineId, quantity) => mutate(`update:${lineId}`, { action: "update", lineId, quantity }, set),
+  remove: async (lineId) => mutate(`remove:${lineId}`, { action: "remove", lineId }, set),
+  checkout: async () => {
+    if (get().pending) return;
+    set({ pending: true, error: null });
+    try {
+      const data = await serial(() => requestCart("POST", { action: "checkout" }));
+      if (!data.checkoutUrl) throw new Error("Checkout is unavailable.");
+      window.location.assign(data.checkoutUrl);
+    } catch (error) { set({ error: error instanceof Error ? error.message : "Checkout is unavailable." }); }
+    finally { set({ pending: false }); }
+  },
+}));
+async function mutate(key: string, input: object, set: (state: Partial<CartState>) => void, open = false): Promise<boolean> {
+  if (active.has(key)) return false;
+  active.add(key);
+  set({ pending: true, error: null });
+  try {
+    const data = await serial(() => requestCart("POST", input));
+    if (!data.cart) throw new Error("Shopify did not return your bag.");
+    set({ cart: data.cart, drawerOpen: open || useShopifyCartStore.getState().drawerOpen, error: data.cart.warnings.join(" ") || null });
+    return true;
+  } catch (error) {
+    set({ error: error instanceof Error ? error.message : "Your bag could not be updated.", drawerOpen: open || useShopifyCartStore.getState().drawerOpen });
+    // A failed mutation may have changed the remote cart; refresh before accepting another action.
+    try { const data = await serial(() => requestCart("GET")); set({ cart: data.cart ?? null }); } catch { /* preserve the visible cart and error */ }
+    return false;
+  } finally { active.delete(key); set({ pending: active.size > 0 }); }
+}
