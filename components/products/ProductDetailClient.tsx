@@ -6,10 +6,8 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { CatalogProduct } from "@/lib/data/catalog";
 import { useCartStore } from "@/lib/store/useCartStore";
-import { STORE_CONFIG } from "@/lib/config/store";
-import { PaymentMethods } from "@/components/layout/PaymentMethods";
+import { PaymentLogos } from "@/components/layout/PaymentLogos";
 import { RatingSummary } from "@/components/products/RatingSummary";
-import { beginHostedCheckout, getHostedCheckoutUrl } from "@/lib/commerce/checkout";
 
 interface ProductDetailClientProps {
   product: CatalogProduct;
@@ -21,7 +19,6 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
     product.accordions[0]?.id ?? null
   );
   const [addFeedback, setAddFeedback] = useState<"added" | "limit" | null>(null);
-  const [shopPayNotice, setShopPayNotice] = useState("");
   const [selectedSize, setSelectedSize] = useState<string>(product.size);
 
   const addProduct = useCartStore((state) => state.addProduct);
@@ -35,11 +32,6 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
   function handleAddToBag() {
     setAddFeedback(addProduct(product.id, selectedSize) ? "added" : "limit");
     setTimeout(() => setAddFeedback(null), 1800);
-  }
-
-  function handleShopPay() {
-    const result = beginHostedCheckout(getHostedCheckoutUrl());
-    if (!result.ready) setShopPayNotice("Shop Pay checkout is not available yet. No order was placed.");
   }
 
   return (
@@ -73,9 +65,9 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
         })}
       </div>
 
-      {/* Center Column: Large Main Product Image + Centered Purchase Buttons (Desktop) */}
+      {/* Center Column: Large Main Product Image */}
       <div className="order-1 lg:order-2 flex flex-col items-center">
-        <div className="relative w-full flex items-start justify-center">
+        <div className="relative flex aspect-square w-full items-start justify-center lg:aspect-auto lg:h-[420px]">
           {product.badge && (
             <span
               role="status"
@@ -91,37 +83,11 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             width={480}
             height={440}
             priority
-            className="w-auto max-w-full max-h-[380px] lg:max-h-[420px] h-auto object-contain object-top"
+            className="h-auto max-h-full w-auto max-w-full object-contain object-top"
           />
+          {product.galleryImages.length > 1 && <div aria-hidden="true" className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0">{product.galleryImages.map((image, index) => <Image key={`${image.src}-${index}`} src={image.src} alt="" width={480} height={440} loading="eager" className="h-px w-px" />)}</div>}
         </div>
 
-        {/* Desktop Purchase Buttons */}
-        <div className="hidden lg:flex flex-col gap-1.5 w-full max-w-[260px] mt-2">
-          <button
-            type="button"
-            onClick={handleAddToBag}
-            disabled={!product.available}
-            className="inline-flex h-11 w-full box-border items-center justify-center rounded-none border border-ink-black bg-electric-blue font-headline text-[16px] font-normal tracking-normal text-white transition-colors duration-150 hover:bg-ink-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-black disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {!product.available ? "SOLD OUT" : addFeedback === "added" ? "ADDED TO BAG" : "ADD TO BAG"}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleShopPay}
-            disabled={!product.available}
-            aria-label="Checkout with Shop Pay"
-            className="inline-flex h-11 w-full box-border items-center justify-center rounded-none border border-ink-black bg-[#5433eb] transition-colors duration-150 hover:bg-[#4628d1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5433eb] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <Image
-              src="/payment-logos/wallets/shop-pay.svg"
-              alt=""
-              width={92}
-              height={22}
-              className="h-[22px] w-auto brightness-0 invert"
-            />
-          </button>
-        </div>
       </div>
 
       {/* Right Column: Title, Accordions, Add to Bag */}
@@ -136,15 +102,11 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             <span className="font-body text-[18px] font-medium text-soft-black tabular-nums">{product.price}</span>
           </div>
 
-          {process.env.NODE_ENV === "production" && STORE_CONFIG.paymentMethods.shopPayInstallmentsConfirmed && STORE_CONFIG.paymentMethods.enabled.includes("shop-pay") && <p className="font-body text-body-md text-light-on-surface-variant flex flex-wrap items-center gap-1.5 pt-gutter-xs">
-            <span>Buy now, pay later with</span><Image src="/payment-logos/wallets/shop-pay.svg" alt="Shop Pay" width={58} height={18} className="w-[58px] h-[18px] object-contain" />
-          </p>}
         </div>
 
         <fieldset><legend className="font-body text-label-lg uppercase mb-2 text-soft-black">Size</legend><div className="grid grid-cols-3 gap-2">{["Small", "Medium", "Large"].map((size) => <button key={size} type="button" aria-pressed={selectedSize === size} onClick={() => setSelectedSize(size)} className={`box-border h-11 w-full rounded-none border-[1.5px] border-ink-black px-1 font-body text-[13px] font-semibold uppercase tracking-normal text-ink-black transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-black ${selectedSize === size ? "bg-acid-lime" : "bg-white hover:bg-neutral-surface"}`}>{size}</button>)}</div></fieldset>
 
-        {/* Mobile Purchase Buttons */}
-        <div className="flex lg:hidden flex-col gap-2 w-full">
+        <div className="flex w-full flex-col gap-2">
           <button
             type="button"
             onClick={handleAddToBag}
@@ -154,27 +116,11 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             {!product.available ? "SOLD OUT" : addFeedback === "added" ? "ADDED TO BAG" : "ADD TO BAG"}
           </button>
 
-          <button
-            type="button"
-            onClick={handleShopPay}
-            disabled={!product.available}
-            aria-label="Checkout with Shop Pay"
-            className="inline-flex h-[46px] w-full box-border items-center justify-center rounded-none border border-ink-black bg-[#5433eb] transition-colors duration-150 hover:bg-[#4628d1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5433eb] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <Image
-              src="/payment-logos/wallets/shop-pay.svg"
-              alt=""
-              width={92}
-              height={22}
-              className="h-[22px] w-auto brightness-0 invert"
-            />
-          </button>
         </div>
 
-        {addFeedback === "limit" && <p role="status" className="font-body text-body-md">Maximum quantity for this size is already in your bag.</p>}
-        {shopPayNotice && <p role="status" className="font-body text-body-md">{shopPayNotice}</p>}
+        <PaymentLogos variant="product" />
 
-        <PaymentMethods variant="product" />
+        {addFeedback === "limit" && <p role="status" className="font-body text-body-md">Maximum quantity for this size is already in your bag.</p>}
         </div>
 
         {/* Delivery / Features / Care Accordions */}

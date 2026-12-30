@@ -34,3 +34,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## SOOSHII homepage photography
+
+Add approved lifestyle photos to `public/images/` and set `HOMEPAGE_HERO_PHOTO`, `HOMEPAGE_BRAND_PHOTO`, and `HOMEPAGE_CAMPAIGN_PHOTO` in the deployment environment. Each path starts with `/images/`; Shopify CDN image URLs also work. Set the corresponding `_ALT` value for each photo. The available keys and examples are in `.env.example`. Empty photo slots use the existing Electric Studio colors and graphics without product placeholders.

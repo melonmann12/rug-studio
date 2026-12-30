@@ -4,6 +4,7 @@ import { getCommerceAdapter } from "./adapter";
 import type { CommerceCollection, CommerceProduct, Page } from "./types";
 import { inventoryQuantityEnabled } from "./shopify/inventory-policy";
 import { availableCountries, resolveCountry } from "./shopify/market";
+import { supportsShopPay } from "./shopify/payment-settings";
 
 async function currentCountry() {
   return resolveCountry(undefined, await availableCountries());
@@ -53,6 +54,23 @@ async function getLiveCollectionsCached(domain: string, country: string): Promis
 
 export async function getLiveProduct(handle: string): Promise<CommerceProduct | null> {
   return getLiveProductCached(handle, process.env.SHOPIFY_STORE_DOMAIN ?? "", inventoryQuantityEnabled(process.env.SHOPIFY_READ_INVENTORY_QUANTITY), await currentCountry());
+}
+
+export async function getShopPayStoreUrl(): Promise<string | null> {
+  const domain = process.env.SHOPIFY_STORE_DOMAIN ?? "";
+  if (!/^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(domain)) return null;
+  try {
+    return await getShopPaySupportCached(domain, await currentCountry()) ? `https://${domain}` : null;
+  } catch {
+    return null;
+  }
+}
+
+async function getShopPaySupportCached(domain: string, country: string): Promise<boolean> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
+  requireDomain(domain);
+  return supportsShopPay(country);
 }
 
 async function getLiveProductCached(handle: string, domain: string, readInventoryQuantity: boolean, country: string): Promise<CommerceProduct | null> {

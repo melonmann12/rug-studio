@@ -11,6 +11,16 @@ const VARIANT_FIELDS = `
   price { amount currencyCode }
   compareAtPrice { amount currencyCode }
   image { url width height }
+  dimensions: metafield(namespace: "custom", key: "dimensions") { value type }
+`;
+const PRODUCT_SPECIFICATION_FIELDS = `
+  dimensions: metafield(namespace: "custom", key: "dimensions") { value type }
+  material: metafield(namespace: "custom", key: "material") { value type }
+  construction: metafield(namespace: "custom", key: "construction") { value type }
+  pileHeight: metafield(namespace: "custom", key: "pile_height") { value type }
+  shape: metafield(namespace: "custom", key: "shape") { value type }
+  countryOfOrigin: metafield(namespace: "custom", key: "country_of_origin") { value type }
+  careInstructions: metafield(namespace: "custom", key: "care_instructions") { value type }
 `;
 const PAGE_INFO = `pageInfo { hasNextPage endCursor }`;
 
@@ -27,11 +37,32 @@ export const PRODUCTS_QUERY = `
 export const PRODUCT_BY_HANDLE_QUERY = `
   query StorefrontProductByHandle($handle: String!, $country: CountryCode!) @inContext(country: $country) {
     product(handle: $handle) {
-      id handle title description availableForSale
+      id handle title description availableForSale category { id }
+      ${PRODUCT_SPECIFICATION_FIELDS}
       collections(first: 20) { nodes { ${COLLECTION_FIELDS} } ${PAGE_INFO} }
       media(first: 20) { nodes { ${MEDIA_FIELDS} } ${PAGE_INFO} }
       variants(first: 20) { nodes { ${VARIANT_FIELDS} } ${PAGE_INFO} }
     }
+  }
+`;
+
+/** Category values are usually metaobject references; read their labels, not the stored GIDs. */
+export const PRODUCT_CATEGORY_FIELDS_QUERY = `
+  query StorefrontProductCategoryFields($id: ID!, $country: CountryCode!) @inContext(country: $country) {
+    product(id: $id) {
+      rugMaterial: metafield(namespace: "shopify", key: "rug-material") { ...CategoryValue }
+      rugShape: metafield(namespace: "shopify", key: "rug-shape") { ...CategoryValue }
+      rugFeatures: metafield(namespace: "shopify", key: "rug-features") { ...CategoryValue }
+      pileType: metafield(namespace: "shopify", key: "pile-type") { ...CategoryValue }
+      careInstructions: metafield(namespace: "shopify", key: "care-instructions") { ...CategoryValue }
+      colorPattern: metafield(namespace: "shopify", key: "color-pattern") { ...CategoryValue }
+      pattern: metafield(namespace: "shopify", key: "pattern") { ...CategoryValue }
+    }
+  }
+  fragment CategoryValue on Metafield {
+    value type
+    reference { ... on Metaobject { fields { key value } } }
+    references(first: 20) { nodes { ... on Metaobject { fields { key value } } } }
   }
 `;
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, SlidersHorizontal, X } from "lucide-react";
 import { CATALOG_PRODUCTS, type CatalogProduct, type Collection } from "@/lib/data/catalog";
@@ -117,7 +116,6 @@ function MockCatalogClient({ fixedCollection }: { fixedCollection?: Collection }
           <p className="font-mono text-mono-sm uppercase mb-gutter-md">SOOSHII / The shop</p>
           <div className="relative min-h-[130px] sm:min-h-[190px] md:min-h-[240px] flex items-center overflow-hidden">
             <h1 className="font-display text-[clamp(3.7rem,13vw,12rem)] leading-[.82] tracking-[-.055em] uppercase relative z-10">Catalog.</h1>
-            <Image src="/images/daisy-days.svg" alt="" width={180} height={180} priority className="absolute right-[8%] top-[5%] w-[15%] max-w-44 z-20 pointer-events-none" />
           </div>
           <div className="flex justify-between items-end gap-4 mt-2">
             <p className="font-body text-body-md max-w-[280px]">Soft things for spaces with personality.</p>

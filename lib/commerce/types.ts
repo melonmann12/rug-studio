@@ -21,6 +21,12 @@ export interface CommerceVariant {
   availableForSale: boolean;
   quantityAvailable: number | null;
   image: ProductMedia["image"];
+  dimensions?: string | null;
+}
+
+export interface ProductSpecification {
+  label: string;
+  value: string;
 }
 
 export interface CommerceProduct {
@@ -28,6 +34,8 @@ export interface CommerceProduct {
   handle: string;
   title: string;
   description: string;
+  dimensions?: string | null;
+  specifications?: ProductSpecification[];
   availableForSale: boolean;
   collections: { id: string; handle: string; title: string }[];
   media: ProductMedia[];

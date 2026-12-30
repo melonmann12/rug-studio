@@ -10,7 +10,7 @@ import { ProductEditorialSections } from "@/components/products/ProductEditorial
 import { LiveProductDetailClient } from "@/components/products/LiveProductDetailClient";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductReviews } from "@/components/products/ProductReviews";
-import { getLiveProduct, getLiveProducts } from "@/lib/commerce/catalog";
+import { getLiveProduct, getLiveProducts, getShopPayStoreUrl } from "@/lib/commerce/catalog";
 import { isShopifyMode } from "@/lib/commerce/mode";
 import { connection } from "next/server";
 import { STORE_CONFIG } from "@/lib/config/store";
@@ -39,6 +39,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ handle: stri
   if (!product) {
     notFound();
   }
+  const shopPayStoreUrl = isShopifyMode && STORE_CONFIG.paymentMethods.enabled.includes("shop-pay") ? await getShopPayStoreUrl() : null;
 
   return (
       <main className="flex-1">
@@ -54,7 +55,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ handle: stri
               </Link>
             </div>
 
-            {isShopifyMode && "variants" in product ? <LiveProductDetailClient product={product} /> : !isShopifyMode && !("variants" in product) ? <ProductDetailClient product={product} /> : null}
+            {isShopifyMode && "variants" in product ? <LiveProductDetailClient product={product} shopPayStoreUrl={shopPayStoreUrl} /> : !isShopifyMode && !("variants" in product) ? <ProductDetailClient product={product} /> : null}
           </div>
         </section>
 
