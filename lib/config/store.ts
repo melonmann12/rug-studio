@@ -26,7 +26,7 @@ export const STORE_CONFIG = {
     effectiveDate: null as string | null,
     productionTime: "7–14 calendar days" as string | null,
     shippingTimes: "7–10 days, excluding Sundays" as string | null,
-    shippingDestinations: null as string | null,
+    shippingDestinations: "US, Canada, UK, Australia & Europe" as string | null,
     shippingRates: null as string | null,
     returnEligibility: null as string | null,
     cancellationTerms: "Full refund when requested within 48 hours of payment" as string | null,

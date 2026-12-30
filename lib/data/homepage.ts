@@ -38,7 +38,7 @@ const DEFAULT_ACCORDIONS = [
     id: "delivery",
     title: "DELIVERY & RETURNS",
     content:
-      "Handmade production takes 7–14 calendar days. Estimated shipping time is 7–10 days after production, excluding Sundays. Request cancellation within 48 hours of payment for a full refund. Contact us before returning a rug after delivery.",
+      "FREE SHIPPING TO US, CANADA, UK, AUSTRALIA & EUROPE. Handmade production takes 7–14 calendar days. Estimated shipping time is 7–10 days after production, excluding Sundays. Request cancellation within 48 hours of payment for a full refund. Contact us before returning a rug after delivery.",
   },
   {
     id: "features",

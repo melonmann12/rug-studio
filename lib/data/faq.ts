@@ -12,7 +12,7 @@ export const FAQ_GROUPS = [
   { id: "shipping", title: "Shipping", questions: [
     { q: "When will my rug arrive?", a: "Handmade production takes 7–14 calendar days. Estimated shipping time after production is 7–10 days, excluding Sundays. Carrier or customs processing may affect delivery." },
     { q: "Where do orders ship from?", a: "SOOSHII is operated by Dang Tran LLC in Wyoming, USA. Rugs are produced and dispatched from Vietnam, with international shipping handled through GKE Logistics." },
-    { q: "Is shipping free?", a: "Free shipping is available to eligible destinations. Eligibility depends on your order and delivery address, and the applicable rate is shown at checkout. Review the shipping total before payment." },
+    { q: "Is shipping free?", a: "FREE SHIPPING TO US, CANADA, UK, AUSTRALIA & EUROPE. Review the shipping information and order total shown at checkout before payment." },
     { q: "Are import duties included?", a: "Free shipping does not by itself mean import duties or local taxes are prepaid. Charges collected at checkout appear there; other charges may be assessed during import." },
   ] },
   { id: "returns", title: "Returns", questions: [
