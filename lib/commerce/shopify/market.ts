@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife } from "next/cache";
 import { storefrontQuery } from "./client";
 
 export type MarketCountry = { isoCode: string; name: string };
@@ -11,6 +12,8 @@ export function defaultCountry() {
 }
 
 export async function availableCountries(): Promise<MarketCountry[]> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
   const data = await storefrontQuery<{ localization: { availableCountries: MarketCountry[] } }>(
     "query StorefrontCountries { localization { availableCountries { isoCode name } } }",
   );

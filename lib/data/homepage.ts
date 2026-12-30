@@ -38,13 +38,13 @@ const DEFAULT_ACCORDIONS = [
     id: "delivery",
     title: "DELIVERY & RETURNS",
     content:
-      "Shipping destinations, rates, and return terms are still being finalized. Read the draft Shipping Policy and Returns pages for current information.",
+      "Handmade production takes 7–14 calendar days. Estimated shipping time is 7–10 days after production, excluding Sundays. Request cancellation within 48 hours of payment for a full refund. Contact us before returning a rug after delivery.",
   },
   {
     id: "features",
     title: "FEATURES & MATERIALS",
     content:
-      "Material and construction details shown in this development catalog need verification before live sales. Review the product description for this piece's current mock specifications.",
+      "Check this rug's product details for its listed size and materials. If you need more information before ordering, email hello@sooshii.com.",
   },
   {
     id: "care",

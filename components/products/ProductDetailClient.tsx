@@ -8,6 +8,7 @@ import type { CatalogProduct } from "@/lib/data/catalog";
 import { useCartStore } from "@/lib/store/useCartStore";
 import { PaymentLogos } from "@/components/layout/PaymentLogos";
 import { RatingSummary } from "@/components/products/RatingSummary";
+import { ShippingBenefit } from "@/components/products/ShippingBenefit";
 
 interface ProductDetailClientProps {
   product: CatalogProduct;
@@ -82,10 +83,10 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             alt={activeImage.alt}
             width={480}
             height={440}
-            priority
+            loading="eager"
+            fetchPriority="high"
             className="h-auto max-h-full w-auto max-w-full object-contain object-top"
           />
-          {product.galleryImages.length > 1 && <div aria-hidden="true" className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0">{product.galleryImages.map((image, index) => <Image key={`${image.src}-${index}`} src={image.src} alt="" width={480} height={440} loading="eager" className="h-px w-px" />)}</div>}
         </div>
 
       </div>
@@ -98,6 +99,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             {product.title}
           </h1>
           <RatingSummary product={product} detail />
+          <ShippingBenefit />
           <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
             <span className="font-body text-[18px] font-medium text-soft-black tabular-nums">{product.price}</span>
           </div>

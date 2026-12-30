@@ -7,7 +7,7 @@ import { getLiveCollections, getLiveProducts } from "@/lib/commerce/catalog";
 import { connection } from "next/server";
 
 export default function ProductsPage() {
-  return <div className="min-h-screen flex flex-col bg-white"><SiteHeader /><main id="top" className="flex-1"><Suspense fallback={<div className="min-h-[500px] bg-neutral-surface animate-pulse" aria-label="Loading catalog" />}>{isShopifyMode ? <LiveProducts /> : <CatalogClient />}</Suspense></main><SiteFooter /></div>;
+  return <div className="min-h-screen flex flex-col bg-white"><SiteHeader /><main id="top" className="flex-1"><Suspense fallback={<div className="min-h-screen bg-neutral-surface animate-pulse" aria-label="Loading catalog" />}>{isShopifyMode ? <LiveProducts /> : <CatalogClient />}</Suspense></main><SiteFooter /></div>;
 }
 
 async function LiveProducts() { await connection(); const [products, collections] = await Promise.all([getLiveProducts(), getLiveCollections()]); return <CatalogClient liveProducts={products} liveCollections={collections} />; }

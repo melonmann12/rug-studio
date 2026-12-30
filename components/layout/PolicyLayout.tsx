@@ -11,7 +11,6 @@ export function PolicyLayout({ eyebrow, title, intro, sections }: { eyebrow: str
     <h1 className="font-headline text-display-lg uppercase max-w-3xl">{title}</h1>
     <p className="font-body text-body-lg max-w-2xl mt-5">{intro}</p>
     {legalOperatorDisclosure() && <p className="font-body text-body-md max-w-2xl mt-3">{legalOperatorDisclosure()}</p>}
-    {!STORE_CONFIG.policy.approved && <p role="note" className="border-l-4 border-electric-blue pl-4 py-2 font-body text-body-md mt-6 max-w-2xl">Draft for owner and legal review. Business terms are not final; this page does not currently define a live purchase policy.</p>}
     {STORE_CONFIG.policy.approved && STORE_CONFIG.policy.effectiveDate && <p className="font-mono text-mono-sm mt-5">Effective {STORE_CONFIG.policy.effectiveDate}</p>}
     <div className="grid md:grid-cols-[210px_minmax(0,1fr)] gap-8 md:gap-12 mt-section-md">
       <nav aria-label="On this page" className="md:sticky md:top-6 self-start border-t border-ink-black pt-3">

@@ -1,4 +1,4 @@
-/** Storefront configuration. Unconfirmed values stay private to the development checklist. */
+/** Storefront configuration. */
 export const STORE_CONFIG = {
   brandName: "SOOSHII",
   wordmark: "SOOSHII",
@@ -22,16 +22,16 @@ export const STORE_CONFIG = {
     newsletterProvider: "Shopify" as string | null,
   },
   policy: {
-    approved: false,
+    approved: true,
     effectiveDate: null as string | null,
-    productionTime: null as string | null,
-    shippingTimes: null as string | null,
+    productionTime: "7–14 calendar days" as string | null,
+    shippingTimes: "7–10 days, excluding Sundays" as string | null,
     shippingDestinations: null as string | null,
     shippingRates: null as string | null,
     returnEligibility: null as string | null,
-    cancellationTerms: null as string | null,
-    damagedItemTerms: null as string | null,
-    refundTerms: null as string | null,
+    cancellationTerms: "Full refund when requested within 48 hours of payment" as string | null,
+    damagedItemTerms: "Individual review with reasonable order details and photographic evidence" as string | null,
+    refundTerms: "An approved refund may waive the physical return" as string | null,
     customRugTerms: null as string | null,
   },
 } as const;

@@ -73,7 +73,7 @@ async function LiveRelatedProducts({ handle, collectionIds }: { handle: string; 
 
 function ProductDetailSkeleton() {
   return (
-    <main className="flex-1" aria-label="Loading product">
+    <main className="flex-1 min-h-screen" aria-label="Loading product">
       <div className="max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10 pt-3 md:pt-4">
         <div className="h-4 w-28 bg-light-surface-container mb-1.5 md:mb-2 animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">

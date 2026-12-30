@@ -2,5 +2,5 @@ import { PolicyLayout } from "@/components/layout/PolicyLayout";
 import { RETURNS_SECTIONS } from "@/lib/data/policies";
 
 export default function ReturnsPage() {
-  return <PolicyLayout eyebrow="Customer care / Draft policy" title="Returns & refunds." intro="A clear process for changes, damage, and refunds is being finalized. Read this draft for the topics the live policy will cover, then check back before placing an order." sections={RETURNS_SECTIONS} />;
+  return <PolicyLayout eyebrow="Customer care / Returns" title="Returns & refunds." intro="Request cancellation within 48 hours of payment for a full refund. We accept return requests after delivery and review quality and order concerns individually." sections={RETURNS_SECTIONS} />;
 }
