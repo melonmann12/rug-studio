@@ -47,9 +47,9 @@
   --spacing-gutter-md: 16px;
   --spacing-gutter-lg: 24px;
   --spacing-gutter-xl: 32px;
-  --spacing-section-sm: 48px;
-  --spacing-section-md: 64px;
-  --spacing-section-lg: 80px;
+  --spacing-section-sm: 40px;
+  --spacing-section-md: 48px;
+  --spacing-section-lg: 64px;
   --spacing-page-margin: 40px;
   --spacing-page-margin-mobile: 20px;
 }

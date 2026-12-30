@@ -6,7 +6,7 @@ import { STORE_CONFIG, legalOperatorDisclosure } from "@/lib/config/store";
 export type PolicySection = { id: string; title: string; paragraphs: readonly string[]; links?: readonly { label: string; href: string }[] };
 
 export function PolicyLayout({ eyebrow, title, intro, sections }: { eyebrow: string; title: string; intro: string; sections: readonly PolicySection[] }) {
-  return <><SiteHeader /><main className="flex-1 w-full max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-12 md:py-20">
+  return <><SiteHeader /><main className="flex-1 w-full max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-9 md:py-14">
     <p className="font-mono text-mono-sm uppercase mb-3">{eyebrow}</p>
     <h1 className="font-headline text-display-lg uppercase max-w-3xl">{title}</h1>
     <p className="font-body text-body-lg max-w-2xl mt-5">{intro}</p>

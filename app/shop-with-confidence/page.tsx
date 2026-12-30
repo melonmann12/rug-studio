@@ -13,7 +13,7 @@ const points = [
 
 export default function ConfidencePage() {
   return <><SiteHeader /><main className="flex-1">
-    <section className="max-w-[1440px] mx-auto px-gutter-lg md:px-page-margin py-12 md:py-20">
+    <section className="max-w-[1440px] mx-auto px-gutter-lg md:px-page-margin py-9 md:py-14">
       <p className="font-mono text-mono-sm uppercase mb-3">Shopping with care</p>
       <div className="flex items-start gap-5"><h1 className="font-headline text-display-lg uppercase max-w-3xl">First time shopping with SOOSHII?</h1></div>
       <p className="font-body text-body-lg max-w-2xl mt-5">Good shopping starts with honest details. We are preparing clear product information, order handling, customer support, and policies for the live store. This page distinguishes what is available now from what is planned.</p>

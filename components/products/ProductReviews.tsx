@@ -19,6 +19,7 @@ export function ProductReviews({ productId }: { productId: string | null }) {
   const [canReview, setCanReview] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const [loading, setLoading] = useState(Boolean(productId));
+  const loadingMoreRef = useRef(false);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -63,7 +64,8 @@ export function ProductReviews({ productId }: { productId: string | null }) {
   }
 
   async function loadMore() {
-    if (!productId || loading || !hasMore) return;
+    if (!productId || loading || loadingMoreRef.current || !hasMore) return;
+    loadingMoreRef.current = true;
     setLoading(true);
     try {
       const next = await loadJudgeReviews(productId, page + 1);
@@ -72,7 +74,7 @@ export function ProductReviews({ productId }: { productId: string | null }) {
       setHasMore(next.hasMore);
       setError(false);
     } catch { setError(true); }
-    finally { setLoading(false); }
+    finally { loadingMoreRef.current = false; setLoading(false); }
   }
 
   return <section id="product-reviews" aria-labelledby="product-reviews-heading" className="w-full bg-white py-5 md:py-6">
@@ -89,7 +91,7 @@ export function ProductReviews({ productId }: { productId: string | null }) {
           {reviews.map((review, index) => <button key={review.id} type="button" aria-label={`Go to review ${index + 1}`} aria-current={activeIndex === index ? "true" : undefined} onClick={() => scrollToReview(index)} className="flex h-7 w-7 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-black"><span className={`h-2.5 w-2.5 rounded-full ${activeIndex === index ? "bg-soft-black" : "bg-light-outline-variant"}`} /></button>)}
         </div>
       </> : <p className="px-gutter-lg font-body text-body-md text-light-on-surface-variant md:px-page-margin">{error ? "Reviews are temporarily unavailable." : loading ? "Loading reviews…" : "No reviews yet."}</p>}
-      {hasMore && <div className="mt-5 flex justify-center"><button type="button" disabled={loading} onClick={() => void loadMore()} className="min-h-10 border border-ink-black px-5 py-2 font-body text-label-lg uppercase disabled:opacity-50">{loading ? "Loading…" : "Load more reviews"}</button></div>}
+      {hasMore && <div className="mt-5 flex justify-center"><button type="button" disabled={loading} aria-busy={loading} onClick={() => void loadMore()} className="min-h-11 cursor-pointer touch-manipulation border border-ink-black px-5 py-2 font-body text-label-lg uppercase disabled:cursor-wait disabled:opacity-50">{loading ? "Loading…" : "Load more reviews"}</button></div>}
       {error && reviews.length > 0 && <p role="alert" className="mt-3 px-gutter-lg font-body text-body-md text-light-secondary md:px-page-margin">More reviews could not be loaded. <button type="button" onClick={() => void loadMore()} className="underline">Retry</button></p>}
     </div>
     <dialog ref={dialogRef} aria-labelledby="full-review-title" aria-describedby="full-review-body" onClose={() => setSelectedReview(null)} className="fixed inset-0 m-0 h-dvh max-h-dvh w-screen max-w-none overflow-y-auto bg-white p-0 text-soft-black backdrop:bg-soft-black/65 md:m-auto md:h-auto md:max-h-[80dvh] md:w-[min(90vw,640px)]">
