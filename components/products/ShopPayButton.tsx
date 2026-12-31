@@ -22,7 +22,7 @@ export function ShopPayButton({ storeUrl, variantId, price, productTitle, varian
     if (trackGA4("begin_checkout", { currency: price.currencyCode, value, items: [{ item_id: id, item_name: productTitle, item_variant: variantTitle, price: value, quantity: 1 }] })) lastTracked.current = Date.now();
   };
 
-  return <div onClickCapture={trackCheckout} onPointerDownCapture={() => { void syncSavedShopifyConsent().catch(() => undefined); }} onKeyDownCapture={(event) => { if (event.key === "Enter" || event.key === " ") void syncSavedShopifyConsent().catch(() => undefined); }} className="box-border flex h-[46px] w-full items-center border border-ink-black bg-[#5433eb] has-[shop-pay-button:hover]:bg-[#4524db]" style={{ "--shop-pay-button-width": "100%", "--shop-pay-button-border-radius": "0px" } as CSSProperties}>
+  return <div onClickCapture={trackCheckout} onPointerDownCapture={() => { trackCheckout(); void syncSavedShopifyConsent().catch(() => undefined); }} onKeyDownCapture={(event) => { if (event.key === "Enter" || event.key === " ") { trackCheckout(); void syncSavedShopifyConsent().catch(() => undefined); } }} className="box-border flex h-[46px] w-full items-center border border-ink-black bg-[#5433eb] has-[shop-pay-button:hover]:bg-[#4524db]" style={{ "--shop-pay-button-width": "100%", "--shop-pay-button-border-radius": "0px" } as CSSProperties}>
     <Script src={SHOP_PAY_SCRIPT} type="module" strategy="afterInteractive" />
     {createElement("shop-pay-button", { key: variant, "store-url": storeUrl, variants: variant, style: { display: "block", width: "100%" } })}
   </div>;

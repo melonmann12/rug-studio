@@ -42,12 +42,13 @@ export const useShopifyCartStore = create<CartState>((set, get) => ({
   remove: async (lineId) => mutate(`remove:${lineId}`, { action: "remove", lineId }, set),
   checkout: async () => {
     if (get().pending) return;
+    const currentCart = get().cart;
+    const cartData = currentCart && ga4CartData(currentCart);
+    if (cartData) trackGA4("begin_checkout", cartData);
     set({ pending: true, error: null });
     try {
       const data = await serial(() => requestCart("POST", { action: "checkout" }));
       if (!data.checkoutUrl) throw new Error("Checkout is unavailable.");
-      const cartData = get().cart && ga4CartData(get().cart!);
-      if (cartData) trackGA4("begin_checkout", cartData);
       void syncSavedShopifyConsent().catch(() => undefined);
       window.location.assign(data.checkoutUrl);
     } catch (error) { set({ error: error instanceof Error ? error.message : "Checkout is unavailable." }); }
