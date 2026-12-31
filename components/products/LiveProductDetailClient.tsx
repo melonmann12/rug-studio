@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
@@ -12,9 +12,21 @@ import { JudgeRatingSummary } from "@/components/products/JudgeRatingSummary";
 import { PaymentLogos } from "@/components/layout/PaymentLogos";
 import { ShopPayButton } from "@/components/products/ShopPayButton";
 import { ShippingBenefit } from "@/components/products/ShippingBenefit";
+import { consentChoice, productData, trackMeta } from "@/lib/analytics/meta";
 
 export function LiveProductDetailClient({ product, shopPayStoreUrl }: { product: CommerceProduct; shopPayStoreUrl: string | null }) {
   const initial = preferredVariant(product);
+  const viewed = useRef<string | null>(null);
+  useEffect(() => {
+    const send = () => {
+      if (consentChoice() !== true || viewed.current === product.id || !initial) return;
+      const data = productData(initial.id, initial.price, product.title);
+      if (data) { viewed.current = product.id; trackMeta("ViewContent", data); }
+    };
+    send();
+    window.addEventListener("sooshii:consent", send);
+    return () => window.removeEventListener("sooshii:consent", send);
+  }, [product.id, product.title, initial]);
   const add = useShopifyCartStore((state) => state.add);
   const pending = useShopifyCartStore((state) => state.pending);
   const cartError = useShopifyCartStore((state) => state.error);

@@ -5,7 +5,7 @@ import { STORE_CONFIG, legalOperatorDisclosure } from "@/lib/config/store";
 
 export type PolicySection = { id: string; title: string; paragraphs: readonly string[]; links?: readonly { label: string; href: string }[] };
 
-export function PolicyLayout({ eyebrow, title, intro, sections }: { eyebrow: string; title: string; intro: string; sections: readonly PolicySection[] }) {
+export function PolicyLayout({ eyebrow, title, intro, sections, children }: { eyebrow: string; title: string; intro: string; sections: readonly PolicySection[]; children?: React.ReactNode }) {
   return <><SiteHeader /><main className="flex-1 w-full max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-9 md:py-14">
     <p className="font-mono text-mono-sm uppercase mb-3">{eyebrow}</p>
     <h1 className="font-headline text-display-lg uppercase max-w-3xl">{title}</h1>
@@ -22,6 +22,6 @@ export function PolicyLayout({ eyebrow, title, intro, sections }: { eyebrow: str
         {section.paragraphs.map((paragraph) => <p key={paragraph} className="font-body text-body-lg mt-3 max-w-[65ch]">{paragraph}</p>)}
         {section.links && <p className="flex flex-wrap gap-4 mt-4">{section.links.map((link) => <Link key={link.href} href={link.href} className="font-body text-label-lg uppercase underline underline-offset-4">{link.label}</Link>)}</p>}
       </section>)}</div>
-    </div>
+    </div>{children}
   </main><SiteFooter /></>;
 }

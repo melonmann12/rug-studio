@@ -1,16 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { CommerceProduct } from "@/lib/commerce/types";
 import { preferredVariant } from "@/lib/commerce/presentation";
 import { ProductCard } from "@/components/products/ProductCard";
+import { consentChoice, trackMeta } from "@/lib/analytics/meta";
 
 export function LiveSearchResults({ products }: { products: CommerceProduct[] }) {
   const params = useSearchParams();
   const router = useRouter();
   const query = params.get("q")?.trim() ?? "";
+  const trackedQuery = useRef("");
+  useEffect(() => {
+    const send = () => {
+      if (consentChoice() !== true || !query || trackedQuery.current === query) return;
+      trackedQuery.current = query;
+      trackMeta("Search", { search_string: query });
+    };
+    send();
+    window.addEventListener("sooshii:consent", send);
+    return () => window.removeEventListener("sooshii:consent", send);
+  }, [query]);
   const [draft, setDraft] = useState({ query, value: query });
   const inputValue = draft.query === query ? draft.value : query;
   const sort = params.get("sort") ?? "relevance";

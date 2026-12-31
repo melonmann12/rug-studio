@@ -1,6 +1,7 @@
 "use client";
 import { create } from "zustand";
 import type { PublicCart } from "@/lib/commerce/shopify/cart";
+import { trackMeta, variantContentId } from "@/lib/analytics/meta";
 
 type CartState = {
   cart: PublicCart | null; drawerOpen: boolean; loading: boolean; pending: boolean; error: string | null;
@@ -55,6 +56,15 @@ async function mutate(key: string, input: object, set: (state: Partial<CartState
   try {
     const data = await serial(() => requestCart("POST", input));
     if (!data.cart) throw new Error("Shopify did not return your bag.");
+    if (input && "variantId" in input && typeof input.variantId === "string") {
+      const line = data.cart.lines.find((item) => item.variantId === input.variantId);
+      const id = variantContentId(input.variantId);
+      const value = Number(line?.cost.each.amount);
+      if (line && id && Number.isFinite(value)) trackMeta("AddToCart", {
+        content_ids: [id], content_type: "product", content_name: line.product.title,
+        contents: [{ id, quantity: 1, item_price: value }], value, currency: line.cost.each.currencyCode,
+      });
+    }
     set({ cart: data.cart, drawerOpen: open || useShopifyCartStore.getState().drawerOpen, error: data.cart.warnings.join(" ") || null });
     return true;
   } catch (error) {

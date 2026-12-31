@@ -1,6 +1,7 @@
 import { PolicyLayout } from "@/components/layout/PolicyLayout";
 import { PRIVACY_SECTIONS } from "@/lib/data/policies";
+import { MetaConsentSettings } from "@/components/analytics/MetaTracking";
 
 export default function PrivacyPolicyPage() {
-  return <PolicyLayout eyebrow="Customer care / Privacy" title="Privacy policy." intro="This policy explains how SOOSHII uses information for shopping, fulfillment, reviews, tracking, and customer support." sections={PRIVACY_SECTIONS} />;
+  return <PolicyLayout eyebrow="Customer care / Privacy" title="Privacy policy." intro="This policy explains how SOOSHII uses information for shopping, fulfillment, reviews, tracking, and customer support." sections={PRIVACY_SECTIONS}><MetaConsentSettings /></PolicyLayout>;
 }
