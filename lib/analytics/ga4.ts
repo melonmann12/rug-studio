@@ -57,7 +57,7 @@ export function ga4CartItem(line: PublicCartLine, quantity = line.quantity) {
 
 export function ga4CartData(cart: PublicCart) {
   const items = cart.lines.map((line) => ga4CartItem(line)).filter((item) => item !== null);
-  const value = Number(cart.cost.total.amount);
+  const value = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   if (!items.length || !Number.isFinite(value) || !cart.cost.total.currencyCode) return null;
   return { currency: cart.cost.total.currencyCode, value, items };
 }
