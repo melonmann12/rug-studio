@@ -2,6 +2,7 @@
 import { create } from "zustand";
 import type { PublicCart } from "@/lib/commerce/shopify/cart";
 import { trackMeta, variantContentId } from "@/lib/analytics/meta";
+import { syncSavedShopifyConsent } from "@/lib/analytics/shopify-privacy";
 
 type CartState = {
   cart: PublicCart | null; drawerOpen: boolean; loading: boolean; pending: boolean; error: string | null;
@@ -44,6 +45,7 @@ export const useShopifyCartStore = create<CartState>((set, get) => ({
     try {
       const data = await serial(() => requestCart("POST", { action: "checkout" }));
       if (!data.checkoutUrl) throw new Error("Checkout is unavailable.");
+      await syncSavedShopifyConsent();
       window.location.assign(data.checkoutUrl);
     } catch (error) { set({ error: error instanceof Error ? error.message : "Checkout is unavailable." }); }
     finally { set({ pending: false }); }

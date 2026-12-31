@@ -11,8 +11,13 @@ type Fbq = ((...args: unknown[]) => void) & {
 };
 type ShopifyPrivacy = {
   currentVisitorConsent: () => { marketing?: string; sale_of_data?: string };
+  setTrackingConsent: (choices: {
+    analytics: boolean; marketing: boolean; preferences: boolean; sale_of_data: boolean;
+    headlessStorefront: true; checkoutRootDomain: string; storefrontRootDomain: string;
+    storefrontAccessToken: string;
+  }, callback: (result?: { error?: string }) => void) => void;
 };
-declare global { interface Window { fbq?: Fbq; _fbq?: Fbq; __sooshiiMetaReady?: boolean; Shopify?: { customerPrivacy?: ShopifyPrivacy } } }
+declare global { interface Window { fbq?: Fbq; _fbq?: Fbq; __sooshiiMetaReady?: boolean; Shopify?: { customerPrivacy?: ShopifyPrivacy; loadFeatures?: (features: { name: string; version: string }[], callback: (error?: unknown) => void) => void } } }
 
 export function metaRegionRequiresConsent() { return regionRequiresConsent; }
 export function setMetaRegionRequiresConsent(required: boolean) {
@@ -26,16 +31,23 @@ export function hasPrivacyOptOut() {
   return settings.globalPrivacyControl === true || settings.doNotTrack === "1" || settings.msDoNotTrack === "1";
 }
 
-export function consentChoice(): boolean | null {
+export function savedMetaConsent(): boolean | null {
   if (typeof window === "undefined") return null;
-  if (hasPrivacyOptOut()) return false;
-  const shopifyChoice = window.Shopify?.customerPrivacy?.currentVisitorConsent();
-  if (shopifyChoice?.marketing === "no" || shopifyChoice?.sale_of_data === "no") return false;
   try {
     const choice = window.localStorage.getItem(CONSENT_KEY);
     if (choice === "yes") return true;
     if (choice === "no") return false;
   } catch { /* storage may be disabled */ }
+  return null;
+}
+
+export function consentChoice(): boolean | null {
+  if (typeof window === "undefined") return null;
+  if (hasPrivacyOptOut()) return false;
+  const shopifyChoice = window.Shopify?.customerPrivacy?.currentVisitorConsent();
+  if (shopifyChoice?.marketing === "no" || shopifyChoice?.sale_of_data === "no") return false;
+  const saved = savedMetaConsent();
+  if (saved !== null) return saved;
   if (shopifyChoice?.marketing === "yes") return true;
   return regionRequiresConsent === false ? true : null;
 }

@@ -2,6 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { consentChoice, productData, saveConsent, setMetaRegionRequiresConsent, startMeta, trackMeta, variantContentId } from "../lib/analytics/meta.ts";
 import { regionRequiresMetaConsent } from "../lib/analytics/meta-region.ts";
+import { canShareShopifyConsent } from "../lib/analytics/shopify-consent-domain.ts";
+
+test("Shopify consent can reach only a checkout on the storefront root domain", () => {
+  assert.equal(canShareShopifyConsent("www.sooshii.com", "checkout.sooshii.com"), true);
+  assert.equal(canShareShopifyConsent("www.sooshii.com", "wr7m8t-bw.myshopify.com"), false);
+  assert.equal(canShareShopifyConsent("www.sooshii.com", "fake-sooshii.com"), false);
+});
 
 test("regional defaults require a choice only in opt-in or unknown locations", () => {
   for (const country of ["DE", "GB", "CH", "BR", "CA", null]) assert.equal(regionRequiresMetaConsent(country), true);
