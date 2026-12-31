@@ -45,7 +45,7 @@ export const useShopifyCartStore = create<CartState>((set, get) => ({
     try {
       const data = await serial(() => requestCart("POST", { action: "checkout" }));
       if (!data.checkoutUrl) throw new Error("Checkout is unavailable.");
-      await syncSavedShopifyConsent();
+      void syncSavedShopifyConsent().catch(() => undefined);
       window.location.assign(data.checkoutUrl);
     } catch (error) { set({ error: error instanceof Error ? error.message : "Checkout is unavailable." }); }
     finally { set({ pending: false }); }

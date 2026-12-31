@@ -52,8 +52,13 @@ export function consentChoice(): boolean | null {
   return regionRequiresConsent === false ? true : null;
 }
 
+function writeConsentCookie(allowed: boolean) {
+  try { document.cookie = `sooshii_meta_consent=${allowed ? "yes" : "no"}; Max-Age=31536000; Path=/; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`; } catch { /* storage may be disabled */ }
+}
+
 export function saveConsent(allowed: boolean) {
   try { window.localStorage.setItem(CONSENT_KEY, allowed ? "yes" : "no"); } catch { /* storage may be disabled */ }
+  writeConsentCookie(allowed);
   if (!allowed && window.__sooshiiMetaReady) window.fbq?.("consent", "revoke");
   if (allowed && window.__sooshiiMetaReady) window.fbq?.("consent", "grant");
   window.dispatchEvent(new Event("sooshii:consent"));
@@ -89,8 +94,17 @@ export function variantContentId(gid: string): string | null {
 
 export function trackMeta(event: "PageView" | "ViewContent" | "Search" | "AddToCart", data?: Record<string, unknown>) {
   if (consentChoice() !== true) return;
+  if (savedMetaConsent() === true) writeConsentCookie(true);
+  const eventId = crypto.randomUUID();
   startMeta();
-  window.fbq?.("trackSingle", META_PIXEL_ID, event, data);
+  window.fbq?.("trackSingle", META_PIXEL_ID, event, data, { eventID: eventId });
+  if (process.env.NEXT_PUBLIC_META_CAPI_ENABLED === "true") {
+    void fetch("/api/meta/events", {
+      method: "POST", credentials: "same-origin", keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event_name: event, event_id: eventId, event_source_url: window.location.href, custom_data: data }),
+    }).catch(() => undefined);
+  }
 }
 
 export function productData(variantId: string, price: Money, name: string) {

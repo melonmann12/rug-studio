@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { consentChoice, productData, saveConsent, setMetaRegionRequiresConsent, startMeta, trackMeta, variantContentId } from "../lib/analytics/meta.ts";
 import { regionRequiresMetaConsent } from "../lib/analytics/meta-region.ts";
 import { canShareShopifyConsent } from "../lib/analytics/shopify-consent-domain.ts";
+import { parseMetaCustomData, validMetaEventId } from "../lib/analytics/meta-capi-data.ts";
 
 test("Shopify consent can reach only a checkout on the storefront root domain", () => {
   assert.equal(canShareShopifyConsent("www.sooshii.com", "checkout.sooshii.com"), true);
@@ -77,4 +78,34 @@ test("an existing initialized pixel is not initialized twice", () => {
   startMeta();
   assert.equal(calls.length, 0);
   delete globalThis.window;
+});
+
+test("browser and server copies use one event ID and the same Shopify product data", () => {
+  const calls = [];
+  const requests = [];
+  const oldFetch = globalThis.fetch;
+  const oldFlag = process.env.NEXT_PUBLIC_META_CAPI_ENABLED;
+  process.env.NEXT_PUBLIC_META_CAPI_ENABLED = "true";
+  globalThis.fetch = async (url, options) => { requests.push({ url, options }); return { ok: true }; };
+  globalThis.window = { location: { href: "https://www.sooshii.com/products/rug" }, localStorage: { getItem: () => "yes" }, fbq: (...args) => calls.push(args) };
+  trackMeta("ViewContent", { content_ids: ["123"], content_type: "product", content_name: "Rug", value: 79, currency: "USD" });
+  assert.equal(requests.length, 1);
+  const browser = calls.at(-1);
+  const server = JSON.parse(requests[0].options.body);
+  assert.equal(browser[0], "trackSingle");
+  assert.equal(browser[2], "ViewContent");
+  assert.equal(browser[4].eventID, server.event_id);
+  assert.equal(validMetaEventId(server.event_id), true);
+  assert.deepEqual(browser[3], server.custom_data);
+  assert.deepEqual(parseMetaCustomData(server.event_name, server.custom_data), server.custom_data);
+  delete globalThis.window;
+  globalThis.fetch = oldFetch;
+  if (oldFlag === undefined) delete process.env.NEXT_PUBLIC_META_CAPI_ENABLED;
+  else process.env.NEXT_PUBLIC_META_CAPI_ENABLED = oldFlag;
+});
+
+test("server event validation rejects mismatched catalog IDs and amounts", () => {
+  assert.equal(parseMetaCustomData("AddToCart", { content_ids: ["123"], content_type: "product", value: 79, currency: "USD", contents: [{ id: "456", quantity: 1, item_price: 79 }] }), null);
+  assert.equal(parseMetaCustomData("ViewContent", { content_ids: ["gid://shopify/ProductVariant/123"], content_type: "product", value: 79, currency: "USD" }), null);
+  assert.equal(parseMetaCustomData("ViewContent", { content_ids: ["123"], content_type: "product", value: 79, currency: "US" }), null);
 });

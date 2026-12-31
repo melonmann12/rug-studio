@@ -1,5 +1,4 @@
 import { hasPrivacyOptOut, savedMetaConsent } from "@/lib/analytics/meta";
-import { canShareShopifyConsent } from "@/lib/analytics/shopify-consent-domain";
 
 const SCRIPT_URL = "https://cdn.shopify.com/shopifycloud/consent-tracking-api/v0.1/consent-tracking-api.js";
 const publicToken = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN;
@@ -39,9 +38,6 @@ export function syncShopifyConsent(allowed: boolean): Promise<void> {
     if (!publicToken || !checkoutDomain) throw new Error("Shopify privacy configuration is missing");
     const checkoutHost = new URL(`https://${checkoutDomain}`).hostname;
     const storefrontHost = window.location.hostname.replace(/^www\./, "");
-    if (!actualAllowed && !canShareShopifyConsent(storefrontHost, checkoutHost)) {
-      throw new Error("Shopify checkout cannot carry this privacy choice until it uses a SOOSHII checkout domain.");
-    }
     const privacy = await loadPrivacyApi();
     await new Promise<void>((resolve, reject) => {
       const timeout = window.setTimeout(() => reject(new Error("Shopify privacy consent timed out")), 8000);
