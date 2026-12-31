@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { consentChoice, productData, saveConsent, trackMeta, variantContentId } from "../lib/analytics/meta.ts";
+import { consentChoice, productData, saveConsent, setMetaRegionRequiresConsent, startMeta, trackMeta, variantContentId } from "../lib/analytics/meta.ts";
+import { regionRequiresMetaConsent } from "../lib/analytics/meta-region.ts";
+
+test("regional defaults require a choice only in opt-in or unknown locations", () => {
+  for (const country of ["DE", "GB", "CH", "BR", "CA", null]) assert.equal(regionRequiresMetaConsent(country), true);
+  for (const country of ["US", "VN", "AU"]) assert.equal(regionRequiresMetaConsent(country), false);
+});
 
 test("Shopify variant IDs and money become catalog matching Meta fields", () => {
   assert.equal(variantContentId("gid://shopify/ProductVariant/123456789"), "123456789");
@@ -37,4 +43,31 @@ test("Meta events load only after consent and stop after revocation", () => {
   assert.equal(calls.at(-1)[1], "revoke");
   delete globalThis.window;
   delete globalThis.document;
+});
+
+test("saved refusal and browser opt-out override regional default", () => {
+  const storage = new Map();
+  const originalNavigator = globalThis.navigator;
+  globalThis.window = { localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) }, dispatchEvent: () => {} };
+  setMetaRegionRequiresConsent(false);
+  assert.equal(consentChoice(), true);
+  saveConsent(false);
+  assert.equal(consentChoice(), false);
+  saveConsent(true);
+  Object.defineProperty(globalThis, "navigator", { value: { globalPrivacyControl: true }, configurable: true });
+  assert.equal(consentChoice(), false);
+  Object.defineProperty(globalThis, "navigator", { value: { doNotTrack: "1" }, configurable: true });
+  assert.equal(consentChoice(), false);
+  Object.defineProperty(globalThis, "navigator", { value: originalNavigator, configurable: true });
+  delete globalThis.window;
+});
+
+test("an existing initialized pixel is not initialized twice", () => {
+  const calls = [];
+  const fbq = (...args) => calls.push(args);
+  fbq.getState = () => ({ pixels: [{ id: "938429709263370" }] });
+  globalThis.window = { localStorage: { getItem: () => "yes" }, fbq };
+  startMeta();
+  assert.equal(calls.length, 0);
+  delete globalThis.window;
 });

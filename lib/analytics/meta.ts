@@ -2,16 +2,42 @@ import type { Money } from "@/lib/commerce/types";
 
 export const META_PIXEL_ID = "938429709263370";
 const CONSENT_KEY = "sooshii_meta_marketing_consent";
+let regionRequiresConsent: boolean | null = null;
 
-type Fbq = (...args: unknown[]) => void;
-declare global { interface Window { fbq?: Fbq; _fbq?: Fbq; __sooshiiMetaReady?: boolean } }
+type Fbq = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue?: unknown[][];
+  getState?: () => { pixels?: { id: string }[] };
+};
+type ShopifyPrivacy = {
+  currentVisitorConsent: () => { marketing?: string; sale_of_data?: string };
+};
+declare global { interface Window { fbq?: Fbq; _fbq?: Fbq; __sooshiiMetaReady?: boolean; Shopify?: { customerPrivacy?: ShopifyPrivacy } } }
+
+export function metaRegionRequiresConsent() { return regionRequiresConsent; }
+export function setMetaRegionRequiresConsent(required: boolean) {
+  regionRequiresConsent = required;
+  window.dispatchEvent(new Event("sooshii:consent"));
+}
+
+export function hasPrivacyOptOut() {
+  if (typeof navigator === "undefined") return false;
+  const settings = navigator as Navigator & { globalPrivacyControl?: boolean; msDoNotTrack?: string };
+  return settings.globalPrivacyControl === true || settings.doNotTrack === "1" || settings.msDoNotTrack === "1";
+}
 
 export function consentChoice(): boolean | null {
   if (typeof window === "undefined") return null;
+  if (hasPrivacyOptOut()) return false;
+  const shopifyChoice = window.Shopify?.customerPrivacy?.currentVisitorConsent();
+  if (shopifyChoice?.marketing === "no" || shopifyChoice?.sale_of_data === "no") return false;
   try {
     const choice = window.localStorage.getItem(CONSENT_KEY);
-    return choice === "yes" ? true : choice === "no" ? false : null;
-  } catch { return null; }
+    if (choice === "yes") return true;
+    if (choice === "no") return false;
+  } catch { /* storage may be disabled */ }
+  if (shopifyChoice?.marketing === "yes") return true;
+  return regionRequiresConsent === false ? true : null;
 }
 
 export function saveConsent(allowed: boolean) {
@@ -28,7 +54,7 @@ export function startMeta() {
     const stub = ((...args: unknown[]) => {
       if (stub.callMethod) stub.callMethod(...args);
       else stub.queue.push(args);
-    }) as Fbq & { callMethod?: Fbq; queue: unknown[][]; push?: Fbq; loaded?: boolean; version?: string };
+    }) as Fbq & { queue: unknown[][]; push?: Fbq; loaded?: boolean; version?: string };
     stub.queue = [];
     stub.push = stub;
     stub.loaded = true;
@@ -40,7 +66,9 @@ export function startMeta() {
     script.src = "https://connect.facebook.net/en_US/fbevents.js";
     document.head.appendChild(script);
   }
-  window.fbq("init", META_PIXEL_ID);
+  const initialized = window.fbq.getState?.().pixels?.some((pixel) => pixel.id === META_PIXEL_ID)
+    || window.fbq.queue?.some((command) => command[0] === "init" && command[1] === META_PIXEL_ID);
+  if (!initialized) window.fbq("init", META_PIXEL_ID);
 }
 
 export function variantContentId(gid: string): string | null {
