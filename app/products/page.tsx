@@ -11,3 +11,5 @@ export default function ProductsPage() {
 }
 
 async function LiveProducts() { await connection(); const [products, collections] = await Promise.all([getLiveProducts(), getLiveCollections()]); return <CatalogClient liveProducts={products} liveCollections={collections} />; }
+
+export const metadata = { alternates: { canonical: "/products" } };

@@ -25,3 +25,5 @@ export default function ConfidencePage() {
     </section>
   </main><SiteFooter /></>;
 }
+
+export const metadata = { alternates: { canonical: "/shop-with-confidence" } };

@@ -4,3 +4,5 @@ import { redirect } from "next/navigation";
 export default function LegacyCartRedirect() {
   redirect("/products?bag=1");
 }
+
+export const metadata = { robots: { index: false, follow: false } };

@@ -15,6 +15,11 @@ import { isShopifyMode } from "@/lib/commerce/mode";
 import { connection } from "next/server";
 import { STORE_CONFIG } from "@/lib/config/store";
 
+export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }) {
+  const { handle } = await params;
+  return { alternates: { canonical: `/products/${encodeURIComponent(handle)}` } };
+}
+
 export default function ProductDetailPage({
   params,
 }: {

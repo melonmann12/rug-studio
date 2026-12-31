@@ -5,3 +5,5 @@ import { MetaConsentSettings } from "@/components/analytics/MetaTracking";
 export default function PrivacyPolicyPage() {
   return <PolicyLayout eyebrow="Customer care / Privacy" title="Privacy policy." intro="This policy explains how SOOSHII uses information for shopping, fulfillment, reviews, tracking, and customer support." sections={PRIVACY_SECTIONS}><MetaConsentSettings /></PolicyLayout>;
 }
+
+export const metadata = { alternates: { canonical: "/privacy-policy" } };

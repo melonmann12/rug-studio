@@ -3,6 +3,7 @@ import { create } from "zustand";
 import type { PublicCart } from "@/lib/commerce/shopify/cart";
 import { trackMeta, variantContentId } from "@/lib/analytics/meta";
 import { syncSavedShopifyConsent } from "@/lib/analytics/shopify-privacy";
+import { ga4CartData, ga4CartItem, trackGA4 } from "@/lib/analytics/ga4";
 
 type CartState = {
   cart: PublicCart | null; drawerOpen: boolean; loading: boolean; pending: boolean; error: string | null;
@@ -45,6 +46,8 @@ export const useShopifyCartStore = create<CartState>((set, get) => ({
     try {
       const data = await serial(() => requestCart("POST", { action: "checkout" }));
       if (!data.checkoutUrl) throw new Error("Checkout is unavailable.");
+      const cartData = get().cart && ga4CartData(get().cart!);
+      if (cartData) trackGA4("begin_checkout", cartData);
       void syncSavedShopifyConsent().catch(() => undefined);
       window.location.assign(data.checkoutUrl);
     } catch (error) { set({ error: error instanceof Error ? error.message : "Checkout is unavailable." }); }
@@ -56,6 +59,7 @@ async function mutate(key: string, input: object, set: (state: Partial<CartState
   active.add(key);
   set({ pending: true, error: null });
   try {
+    const previousCart = useShopifyCartStore.getState().cart;
     const data = await serial(() => requestCart("POST", input));
     if (!data.cart) throw new Error("Shopify did not return your bag.");
     if (input && "variantId" in input && typeof input.variantId === "string") {
@@ -66,6 +70,15 @@ async function mutate(key: string, input: object, set: (state: Partial<CartState
         content_ids: [id], content_type: "product", content_name: line.product.title,
         contents: [{ id, quantity: 1, item_price: value }], value, currency: line.cost.each.currencyCode,
       });
+      const item = line && ga4CartItem(line, 1);
+      if (item) trackGA4("add_to_cart", { currency: line.cost.each.currencyCode, value: item.price, items: [item] });
+    }
+    if (input && "lineId" in input && typeof input.lineId === "string") {
+      const before = previousCart?.lines.find((line) => line.id === input.lineId);
+      const after = data.cart.lines.find((line) => line.id === input.lineId);
+      const removed = (before?.quantity ?? 0) - (after?.quantity ?? 0);
+      const item = before && ga4CartItem(before, removed);
+      if (item && removed > 0) trackGA4("remove_from_cart", { currency: before.cost.each.currencyCode, value: item.price * removed, items: [item] });
     }
     set({ cart: data.cart, drawerOpen: open || useShopifyCartStore.getState().drawerOpen, error: data.cart.warnings.join(" ") || null });
     return true;

@@ -14,3 +14,5 @@ export default function CustomRugsPage() {
     <div className="mx-auto max-w-[1360px] px-page-margin-mobile py-10 text-body-md md:px-page-margin"><Link href="/faq" className="underline underline-offset-4 hover:text-electric-blue">More questions? Visit the FAQ.</Link></div>
   </main><SiteFooter /></>;
 }
+
+export const metadata = { alternates: { canonical: "/custom-rugs" } };

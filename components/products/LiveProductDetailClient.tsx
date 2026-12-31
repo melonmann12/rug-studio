@@ -13,15 +13,19 @@ import { PaymentLogos } from "@/components/layout/PaymentLogos";
 import { ShopPayButton } from "@/components/products/ShopPayButton";
 import { ShippingBenefit } from "@/components/products/ShippingBenefit";
 import { consentChoice, productData, trackMeta } from "@/lib/analytics/meta";
+import { trackGA4 } from "@/lib/analytics/ga4";
 
 export function LiveProductDetailClient({ product, shopPayStoreUrl }: { product: CommerceProduct; shopPayStoreUrl: string | null }) {
   const initial = preferredVariant(product);
   const viewed = useRef<string | null>(null);
+  const viewedGA4 = useRef<string | null>(null);
   useEffect(() => {
     const send = () => {
-      if (consentChoice() !== true || viewed.current === product.id || !initial) return;
+      if (consentChoice() !== true || !initial) return;
       const data = productData(initial.id, initial.price, product.title);
-      if (data) { viewed.current = product.id; trackMeta("ViewContent", data); }
+      if (!data) return;
+      if (viewed.current !== product.id) { viewed.current = product.id; trackMeta("ViewContent", data); }
+      if (viewedGA4.current !== product.id && trackGA4("view_item", { currency: data.currency, value: data.value, items: [{ item_id: data.content_ids[0], item_name: product.title, price: data.value, quantity: 1 }] })) viewedGA4.current = product.id;
     };
     send();
     window.addEventListener("sooshii:consent", send);
@@ -71,7 +75,7 @@ export function LiveProductDetailClient({ product, shopPayStoreUrl }: { product:
         return <button key={value} type="button" aria-pressed={selected[name] === value} onClick={() => { setSelected(next); setSelectedImageIndex(null); setAdded(false); }} className={`box-border flex min-h-11 w-full flex-col items-center justify-center rounded-none border-[1.5px] border-ink-black px-1 py-1 text-center font-body text-[12px] font-semibold uppercase leading-tight tracking-normal transition-colors sm:text-[13px] ${selected[name] === value ? "bg-acid-lime" : "bg-white hover:bg-neutral-surface"}`}><span>{value}</span>{sizeUnits && <span className="mt-0.5 text-[11px] font-normal normal-case">{sizeUnits.secondary}</span>}{!matching?.availableForSale && <span className="sr-only"> unavailable</span>}</button>;
       })}</div></fieldset>;})}
       <button type="button" onClick={() => void addSelected()} disabled={!available || pending} className="inline-flex h-[46px] w-full items-center justify-center border border-ink-black bg-electric-blue font-headline text-[16px] text-white transition-colors hover:bg-ink-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soft-black disabled:cursor-not-allowed disabled:opacity-60">{!variant ? "UNAVAILABLE" : available ? pending ? "ADDING…" : added ? "ADDED TO BAG" : "ADD TO BAG" : "SOLD OUT"}</button>
-      {shopPayStoreUrl && available && !pending && variant && <ShopPayButton storeUrl={shopPayStoreUrl} variantId={variant.id} />}
+      {shopPayStoreUrl && available && !pending && variant && <ShopPayButton storeUrl={shopPayStoreUrl} variantId={variant.id} price={variant.price} productTitle={product.title} variantTitle={variant.title} />}
       <PaymentLogos variant="product" />
       {cartError && <p role="alert" className="font-body text-body-md text-light-secondary">{cartError}</p>}
       <div className="border-t border-light-outline-variant/60">
