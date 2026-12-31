@@ -6,7 +6,7 @@ import { consentChoice, variantContentId } from "@/lib/analytics/meta";
 export const GA4_MEASUREMENT_ID = "G-W6CH0FTHTC";
 type GA4Event = "page_view" | "view_item" | "add_to_cart" | "remove_from_cart" | "begin_checkout";
 type Gtag = (...args: unknown[]) => void;
-declare global { interface Window { dataLayer?: unknown[][]; gtag?: Gtag; __sooshiiGA4Ready?: boolean } }
+declare global { interface Window { dataLayer?: IArguments[]; gtag?: Gtag; __sooshiiGA4Ready?: boolean } }
 
 export function ga4Allowed() {
   try {
@@ -21,10 +21,12 @@ function startGA4() {
   if (window.__sooshiiGA4Ready) return true;
   window.__sooshiiGA4Ready = true;
   window.dataLayer ??= [];
-  window.gtag ??= (...args: unknown[]) => { window.dataLayer?.push(args); };
-  window.gtag("js", new Date());
+  // Google Tag processes queued Arguments objects from the standard gtag stub.
+  // eslint-disable-next-line prefer-rest-params
+  window.gtag ??= function () { window.dataLayer?.push(arguments); };
   window.gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
   window.gtag("consent", "update", { analytics_storage: "granted" });
+  window.gtag("js", new Date());
   window.gtag("config", GA4_MEASUREMENT_ID, { send_page_view: false });
   const script = document.createElement("script");
   script.async = true;

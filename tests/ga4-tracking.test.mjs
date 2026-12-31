@@ -28,6 +28,8 @@ test("GA4 waits for consent, initializes once, and stops after refusal", () => {
   assert.equal(ga4.trackGA4("view_item", { items: [{ item_id: "123" }] }), true);
   assert.equal(scripts.length, 1);
   assert.match(scripts[0].src, /gtag\/js\?id=G-W6CH0FTHTC$/);
+  assert.equal(Object.prototype.toString.call(window.dataLayer[0]), "[object Arguments]");
+  assert.deepEqual([...window.dataLayer[0]].slice(0, 2), ["consent", "default"]);
   assert.equal(window.dataLayer.filter((entry) => entry[0] === "config").length, 1);
   assert.equal(window.dataLayer.filter((entry) => entry[0] === "event").length, 2);
   consent.allowed = false;
