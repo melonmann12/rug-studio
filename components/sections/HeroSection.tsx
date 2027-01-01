@@ -15,6 +15,9 @@ export function HeroSection() {
       <p className="mx-auto mt-4 max-w-xl text-body-lg text-pretty">Independent handmade wool rugs tufted for expressive rooms and people who refuse boring floors.</p>
       <Link href="/products" className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-ink-black bg-acid-lime px-8 py-3 text-label-lg uppercase tracking-wider text-ink-black transition-colors hover:bg-ink-black hover:text-white">Shop all rugs <ArrowRight size={17} aria-hidden="true" /></Link>
     </div>
-    <div className="mx-auto max-w-[1360px] px-page-margin-mobile md:px-page-margin"><div className="relative h-[190px] overflow-hidden border-x border-t border-ink-black bg-electric-blue bg-studio-grid-blue sm:h-[250px] md:h-[310px]">{HOMEPAGE_IMAGES.hero ? <Image src={HOMEPAGE_IMAGES.hero.src} alt={HOMEPAGE_IMAGES.hero.alt} fill preload sizes="(max-width: 1360px) 100vw, 1280px" className="object-cover object-center" /> : <Image src="/hero-section/hero-section.png" alt="Colorful handmade rugs in a sunlit room" fill preload sizes="(max-width: 1360px) 100vw, 1280px" className="object-cover object-center" />}</div></div>
+    <div className="mx-auto max-w-[1360px] px-page-margin-mobile md:px-page-margin"><div className="relative overflow-hidden border-x border-t border-ink-black bg-electric-blue bg-studio-grid-blue sm:h-[250px] md:h-[310px]">
+      <Image src="/hero-section/hero-section2.png" alt="Colorful handmade rugs in a sunlit room" width={1774} height={887} sizes="(max-width: 640px) 100vw, 640px" fetchPriority="high" className="block h-auto w-full sm:hidden" />
+      {HOMEPAGE_IMAGES.hero ? <Image src={HOMEPAGE_IMAGES.hero.src} alt={HOMEPAGE_IMAGES.hero.alt} fill sizes="(max-width: 1360px) 100vw, 1280px" fetchPriority="high" className="hidden object-cover object-center sm:block" /> : <Image src="/hero-section/hero-section.png" alt="Colorful handmade rugs in a sunlit room" fill sizes="(max-width: 1360px) 100vw, 1280px" fetchPriority="high" className="hidden object-cover object-center sm:block" />}
+    </div></div>
   </section>;
 }
