@@ -25,7 +25,7 @@ export const HERO_CONTENT = {
   supportingText: "NOT JUST A RUG. A LITTLE PIECE OF ART.",
   rugImageSrc: "/images/hero-cloud-rug.svg",
   rugImageAlt:
-    "Irregular organic handmade tufted wool rug in lavender and butter yellow",
+    "Irregular hand-tufted rug artwork in lavender and butter yellow",
 };
 
 export const BRAND_STATEMENT_CONTENT = {
@@ -38,7 +38,7 @@ const DEFAULT_ACCORDIONS = [
     id: "delivery",
     title: "DELIVERY & RETURNS",
     content:
-      "FREE SHIPPING TO US, CANADA, UK, AUSTRALIA & EUROPE. Handmade production takes 7–14 calendar days. Estimated shipping time is 7–10 days after production, excluding Sundays. Request cancellation within 48 hours of payment for a full refund. Contact us before returning a rug after delivery.",
+      "Free shipping is available for eligible addresses in the US, Canada, UK, Australia, and Europe. Hand-tufted rugs take 7–14 calendar days to produce. Shipping after production is estimated at 7–10 days, excluding Sundays. Track your order using the number in your shipping confirmation email. Email hello@sooshii.com if you need help.",
   },
   {
     id: "features",
@@ -67,9 +67,9 @@ export const FRESH_DROPS_PRODUCTS: ProductItem[] = [
       "A cheerful, hand-tufted botanical rug with plush white petals, a sunny yellow center, and sage-green leaves.",
     aboutHeading: "A little meadow for your favorite corner.",
     aboutBody:
-      "Designed to bring instant warmth to bedrooms, entryways, and reading nooks, Daisy Days is tufted by hand using dense New Zealand wool. Its organic flower silhouette softens hard floors and pairs effortlessly with wood, tile, or neutral carpeting.",
+      "Designed to bring color to bedrooms, entryways, and reading nooks, Daisy Days is a hand-tufted rug with an organic flower silhouette. It adds a playful shape to everyday spaces.",
     aboutImageSrc: "/images/lifestyle-sky-rugs.svg",
-    aboutImageAlt: "Handmade tufted rugs hanging outdoors in bright sunlight",
+    aboutImageAlt: "Illustration of colorful rug designs",
     imageSrc: "/images/daisy-days.svg",
     imageAlt: "DAISY DAYS green floral daisy-shaped handmade tufted rug",
     galleryImages: [
@@ -89,12 +89,12 @@ export const FRESH_DROPS_PRODUCTS: ProductItem[] = [
     rating: 4.9,
     reviewCount: 18,
     shortDescription:
-      "Playful bubblegum-pink leopard rug with hand-carved spots and a plush, sink-your-toes-in wool pile.",
+      "Playful bubblegum-pink leopard rug with graphic spots and a hand-tufted surface.",
     aboutHeading: "Bold pattern, soft landing.",
     aboutBody:
-      "Wild Thing reimagines the classic animal rug in our signature bubblegum pink and soft black palette. Every spot is individually tufted and carved by hand for crisp dimension and unmistakable personality.",
+      "Wild Thing reimagines the classic animal rug in bubblegum pink and soft black. Its hand-tufted pattern gives each spot graphic definition and personality.",
     aboutImageSrc: "/images/lifestyle-sky-rugs.svg",
-    aboutImageAlt: "Handmade tufted rugs hanging outdoors in bright sunlight",
+    aboutImageAlt: "Illustration of colorful rug designs",
     imageSrc: "/images/wild-thing.svg",
     imageAlt: "WILD THING playful pink leopard-shaped handmade tufted rug",
     galleryImages: [
@@ -119,7 +119,7 @@ export const FRESH_DROPS_PRODUCTS: ProductItem[] = [
     aboutBody:
       "Color Play is an easy way to anchor a desk, coffee table, or bedside with joyful color blocking. Its asymmetrical silhouette feels like a piece of modern textile art underfoot.",
     aboutImageSrc: "/images/lifestyle-sky-rugs.svg",
-    aboutImageAlt: "Handmade tufted rugs hanging outdoors in bright sunlight",
+    aboutImageAlt: "Illustration of colorful rug designs",
     imageSrc: "/images/color-play.svg",
     imageAlt: "COLOR PLAY colorful abstract organic handmade tufted rug",
     galleryImages: [
@@ -139,12 +139,12 @@ export const FRESH_DROPS_PRODUCTS: ProductItem[] = [
     rating: 5,
     reviewCount: 31,
     shortDescription:
-      "A curled-up orange tabby cat rug with hand-tufted stripes, rosy nose, and ultra-soft wool texture.",
+      "A curled-up orange tabby cat rug with hand-tufted stripes and a rosy nose.",
     aboutHeading: "The lowest-maintenance studio companion.",
     aboutBody:
-      "Cozy Cat brings warmth and humor to any room. Crafted with multi-tonal terracotta and cream wool yarns, it's thick enough for lounging and durable enough for high-traffic hallways.",
+      "Cozy Cat brings color and humor to a room. Its terracotta and cream stripes give this hand-tufted design an inviting character.",
     aboutImageSrc: "/images/lifestyle-sky-rugs.svg",
-    aboutImageAlt: "Handmade tufted rugs hanging outdoors in bright sunlight",
+    aboutImageAlt: "Illustration of colorful rug designs",
     imageSrc: "/images/cozy-cat.svg",
     imageAlt: "COZY CAT orange cat-shaped handmade tufted rug",
     galleryImages: [

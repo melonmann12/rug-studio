@@ -6,8 +6,8 @@ import { legalOperatorDisclosure } from "@/lib/config/store";
 const points = [
   { title: "Clear product information", body: "Each product page shows the available options and details for that rug. Review your selection and price before adding it to your bag." },
   { title: "Secure Shopify checkout", body: "Your bag proceeds to Shopify-hosted checkout, where you can review payment, shipping, and order totals before paying." },
-  { title: "Tracked shipping", body: "Use the tracking number from your shipping confirmation email on our Track Order page to see available carrier updates through 17TRACK.", href: "/track-order", link: "Track order" },
-  { title: "Order and delivery support", body: "Rugs are made and dispatched from Vietnam. Production takes 7–14 calendar days; estimated shipping time is 7–10 days after production, excluding Sundays. GKE Logistics handles international shipping. For a quality or order problem, send your order details, a description, and reasonable photographs so we can review it.", href: "/shipping-policy", link: "Shipping policy" },
+  { title: "Track your order", body: "Use the tracking number in your shipping confirmation email on our Track Order page. Updates may take a little time to appear.", href: "/track-order", link: "Track order" },
+  { title: "Production and delivery", body: "Hand-tufted rugs take 7–14 calendar days to produce. Shipping after production is estimated at 7–10 days, excluding Sundays. Free shipping is available for eligible addresses in the US, Canada, UK, Australia, and Europe.", href: "/shipping-policy", link: "Shipping policy" },
   { title: "Handmade character", body: "Handmade rugs can show minor differences in shape, color, pattern alignment, dimensions, and texture. Those variations do not excuse poor quality or limit your mandatory consumer rights." },
 ];
 
@@ -21,7 +21,7 @@ export default function ConfidencePage() {
         <section className="border-t border-ink-black pt-4"><h2 className="font-headline text-headline-lg uppercase">Registered US business</h2><p className="font-body text-body-lg mt-3">{legalOperatorDisclosure()}</p></section>
       </div>
       <div className="mt-section-md border-t border-ink-black pt-5 flex flex-wrap items-center justify-between gap-4"><div><h2 className="font-headline text-headline-lg uppercase">Need help?</h2><p className="font-body text-body-md mt-2">Questions about a rug or an order? We are here to help.</p></div><Link href="/contact" className="bg-electric-blue text-white px-5 py-3 font-body text-label-lg uppercase">Contact us</Link></div>
-      <p className="font-mono text-mono-sm mt-5">For support, email hello@sooshii.com.</p>
+      <p className="font-mono text-mono-sm mt-5">For support, email hello@sooshii.com. We reply within 24 hours.</p>
     </section>
   </main><SiteFooter /></>;
 }

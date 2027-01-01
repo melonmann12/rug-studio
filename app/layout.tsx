@@ -16,7 +16,7 @@ const sourceCode = Source_Code_Pro({ variable: "--font-source-code", subsets: ["
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sooshii.com"),
   title: "SOOSHII — Handmade Rugs for Expressive Rooms",
-  description: "Independent handmade wool rugs tufted for expressive rooms and people who refuse boring floors.",
+  description: "Independent hand-tufted rugs for expressive rooms and people who refuse boring floors.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

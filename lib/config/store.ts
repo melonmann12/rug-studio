@@ -11,7 +11,10 @@ export const STORE_CONFIG = {
   },
   shopProfileUrl: null as string | null,
   supportEmail: "hello@sooshii.com" as string | null,
-  socialLinks: [] as { label: string; href: string }[],
+  socialLinks: [
+    { label: "Instagram", href: "https://www.instagram.com/sooshii.rugs/" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597548599377" },
+  ] as { label: string; href: string }[],
   paymentMethods: {
     enabled: ["visa", "mastercard", "american-express", "discover", "diners", "elo", "jcb", "unionpay", "apple-pay", "google-pay", "shop-pay", "paypal"] as string[],
     shopPayInstallmentsConfirmed: false,
@@ -31,7 +34,7 @@ export const STORE_CONFIG = {
     returnEligibility: null as string | null,
     cancellationTerms: "Full refund when requested within 48 hours of payment" as string | null,
     damagedItemTerms: "Individual review with reasonable order details and photographic evidence" as string | null,
-    refundTerms: "An approved refund may waive the physical return" as string | null,
+    refundTerms: "Approved remedies may include replacement or partial/full refund; return shipping may be waived" as string | null,
     customRugTerms: null as string | null,
   },
 } as const;

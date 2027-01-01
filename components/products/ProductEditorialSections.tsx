@@ -25,7 +25,7 @@ export function ProductEditorialSections({ product }: { product: CatalogProduct 
           <h2 id="product-confidence-heading" className="mt-3 font-headline text-display-md uppercase text-ink-black">First time shopping with SOOSHII?</h2>
         </div>
         <div className="flex flex-col items-start md:col-span-7">
-          <p className="font-body text-body-lg text-ink-black">We know shopping for handmade rugs from an independent online studio can feel unfamiliar.</p>
+          <p className="font-body text-body-lg text-ink-black">We know shopping for hand-tufted rugs from an independent online studio can feel unfamiliar.</p>
           <p className="mt-3 font-body text-body-lg text-ink-black">SOOSHII is operated by <strong className="font-bold">{STORE_CONFIG.legalOperator.name}</strong>, {STORE_CONFIG.legalOperator.jurisdiction}. We&apos;re here to make your shopping experience simple, transparent, and personal.</p>
           <Link href="/shop-with-confidence" className="mt-5 inline-flex min-h-11 items-center justify-center bg-ink-black px-5 py-3 font-body text-label-lg uppercase text-white transition-colors hover:bg-electric-blue">Why you can shop with confidence →</Link>
         </div>
