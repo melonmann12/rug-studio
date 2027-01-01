@@ -3,7 +3,7 @@ import { create } from "zustand";
 import type { PublicCart } from "@/lib/commerce/shopify/cart";
 import { trackMeta, variantContentId } from "@/lib/analytics/meta";
 import { syncSavedShopifyConsent } from "@/lib/analytics/shopify-privacy";
-import { ga4CartData, ga4CartItem, trackGA4 } from "@/lib/analytics/ga4";
+import { ga4CartItem, trackGA4 } from "@/lib/analytics/ga4";
 
 type CartState = {
   cart: PublicCart | null; drawerOpen: boolean; loading: boolean; pending: boolean; error: string | null;
@@ -42,9 +42,6 @@ export const useShopifyCartStore = create<CartState>((set, get) => ({
   remove: async (lineId) => mutate(`remove:${lineId}`, { action: "remove", lineId }, set),
   checkout: async () => {
     if (get().pending) return;
-    const currentCart = get().cart;
-    const cartData = currentCart && ga4CartData(currentCart);
-    if (cartData) trackGA4("begin_checkout", cartData);
     set({ pending: true, error: null });
     try {
       const data = await serial(() => requestCart("POST", { action: "checkout" }));

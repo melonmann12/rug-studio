@@ -1,6 +1,6 @@
 "use client";
 
-import type { PublicCart, PublicCartLine } from "@/lib/commerce/shopify/cart";
+import type { PublicCartLine } from "@/lib/commerce/shopify/cart";
 import { consentChoice, variantContentId } from "@/lib/analytics/meta";
 
 export const GA4_MEASUREMENT_ID = "G-W6CH0FTHTC";
@@ -53,11 +53,4 @@ export function ga4CartItem(line: PublicCartLine, quantity = line.quantity) {
   const price = Number(line.cost.each.amount);
   if (!item_id || !Number.isFinite(price) || quantity <= 0) return null;
   return { item_id, item_name: line.product.title, item_variant: line.variantTitle, price, quantity };
-}
-
-export function ga4CartData(cart: PublicCart) {
-  const items = cart.lines.map((line) => ga4CartItem(line)).filter((item) => item !== null);
-  const value = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  if (!items.length || !Number.isFinite(value) || !cart.cost.total.currencyCode) return null;
-  return { currency: cart.cost.total.currencyCode, value, items };
 }

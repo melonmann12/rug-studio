@@ -52,7 +52,4 @@ test("GA4 cart items use numeric Shopify variant IDs and actual money", () => {
   const ga4 = moduleWithConsent({ allowed: false });
   const line = { quantity: 2, variantId: "gid://shopify/ProductVariant/123", variantTitle: "Large", product: { title: "Rug" }, cost: { each: { amount: "49.50", currencyCode: "USD" } } };
   assert.deepEqual(ga4.ga4CartItem(line), { item_id: "123", item_name: "Rug", item_variant: "Large", price: 49.5, quantity: 2 });
-  assert.deepEqual(ga4.ga4CartData({ lines: [line], cost: { total: { amount: "104.00", currencyCode: "USD" } } }), {
-    currency: "USD", value: 99, items: [{ item_id: "123", item_name: "Rug", item_variant: "Large", price: 49.5, quantity: 2 }],
-  });
 });
