@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.sooshii.com"),
   title: "SOOSHII — Handmade Rugs for Expressive Rooms",
   description: "Independent hand-tufted rugs for expressive rooms and people who refuse boring floors.",
+  icons: { icon: { url: "/icon-192.png", type: "image/png", sizes: "192x192" } },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
